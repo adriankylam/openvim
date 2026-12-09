@@ -1,5 +1,5 @@
 /*!
- * OpenVim engine: a small Vim emulator with no dependencies.
+ * Vimbo (formerly OpenVim) engine: a small Vim emulator with no dependencies.
  * Keeps the text model apart from any view. MIT licensed.
  *
  * Usage:

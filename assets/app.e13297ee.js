@@ -1,5 +1,5 @@
 /*!
- * OpenVim app: tutorial, practice and challenges. Plain JS, no dependencies.
+ * Vimbo (formerly OpenVim) app: tutorial, practice and challenges. Plain JS, no dependencies.
  */
 (function () {
   'use strict';
@@ -26,13 +26,15 @@
     light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
     dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
   };
+  // The theme itself is handled by the shared mini-apps script (MiniTheme), which
+  // also migrated the old store.theme setting. This button is the phone-sized
+  // toggle; on wider screens the site bar has one.
   function applyTheme() {
-    const root = document.documentElement;
-    if (store.theme === 'auto') root.removeAttribute('data-theme'); else root.dataset.theme = store.theme;
+    const mode = window.MiniTheme ? { system: 'auto', light: 'light', dark: 'dark' }[MiniTheme.get()] : 'auto';
     const btn = $('#theme-toggle');
     if (btn) {
-      btn.innerHTML = THEME_ICONS[store.theme];
-      const label = { auto: 'Theme: automatic', light: 'Theme: light', dark: 'Theme: dark' }[store.theme];
+      btn.innerHTML = THEME_ICONS[mode];
+      const label = { auto: 'Theme: automatic', light: 'Theme: light', dark: 'Theme: dark' }[mode];
       btn.title = label; btn.setAttribute('aria-label', label + '. Click to change.');
     }
   }
@@ -731,7 +733,7 @@
       if (a.dataset.section === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     const titles = { tutorial: 'Interactive Vim tutorial', practice: 'Practice Vim', challenges: 'Vim challenges', tests: 'Engine tests' };
-    document.title = section === 'tutorial' ? 'OpenVim: interactive Vim tutorial' : `${titles[section]} · OpenVim`;
+    document.title = section === 'tutorial' ? 'Vimbo: interactive Vim tutorial' : `${titles[section]} · Vimbo`;
   }
 
   // Old URLs (/sandbox, /tests...) redirect to /?view=..., turned into a hash route here.
@@ -741,10 +743,8 @@
     history.replaceState(null, '', location.pathname + (['practice', 'challenges', 'tests'].includes(view) ? '#/' + view : ''));
   }
 
-  $('#theme-toggle').addEventListener('click', () => {
-    store.theme = { auto: 'light', light: 'dark', dark: 'auto' }[store.theme] || 'auto';
-    save(); applyTheme();
-  });
+  $('#theme-toggle').addEventListener('click', () => { if (window.MiniTheme) MiniTheme.cycle(); });
+  document.addEventListener('mini:theme', applyTheme);
   applyTheme();
   window.addEventListener('hashchange', route);
   route();

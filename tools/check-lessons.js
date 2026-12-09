@@ -1,0 +1,30 @@
+// Check the content: play every lesson task's suggested keys and every
+// challenge's solution through the engine and confirm they reach the goal,
+// and that a task doesn't complete before its last key.
+//   node tools/check-lessons.js
+const path = require('path'), fs = require('fs');
+const dir = path.join(__dirname, '..', 'assets');
+const find = (p) => fs.readdirSync(dir).find(f => f.startsWith(p) && f.endsWith('.js'));
+require(path.join(dir, find('engine'))); require(path.join(dir, find('data')));
+const { Vim, parseMarked, formatMarked, keysFrom, lessons, challenges } = globalThis.OpenVim;
+let bad = 0, tasks = 0;
+lessons.forEach((l, li) => l.tasks.forEach((t, ti) => {
+  tasks++;
+  if (t.goalKey) return;
+  const st = parseMarked(t.start); const vim = new Vim(); vim.reset(st.text, st.row, st.col);
+  if (t.setup) { vim.feed(keysFrom(t.setup)); vim.setCursor(st.row, st.col); }
+  const g = parseMarked(t.goal); const cursorOnly = g.text === vim.text();
+  const keys = keysFrom(t.keys || '');
+  let doneAt = -1;
+  keys.forEach((k, i) => { vim.feed([k]); if (doneAt < 0 && vim.mode === 'normal' && !vim.pending.length && vim.text() === g.text && (!cursorOnly || (vim.row === g.row && vim.col === g.col))) doneAt = i; });
+  const ok = doneAt === keys.length - 1;
+  if (!ok) { bad++; console.log(`FAIL L${li + 1} ${l.id} task ${ti + 1}: doneAt ${doneAt}/${keys.length - 1} got ${JSON.stringify(formatMarked(vim))} mode ${vim.mode} want ${JSON.stringify(t.goal)}`); }
+}));
+challenges.forEach((c) => {
+  const st = parseMarked(c.start); const vim = new Vim(); vim.reset(st.text, st.row, st.col);
+  vim.feed(keysFrom(c.solution));
+  const want = parseMarked(c.target).text;
+  if (vim.text() !== want) { bad++; console.log(`FAIL challenge ${c.id}: got ${JSON.stringify(vim.text())} want ${JSON.stringify(want)}`); }
+});
+console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);
+process.exit(bad ? 1 : 0);
