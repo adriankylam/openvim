@@ -1,4 +1,4 @@
-# Caret
+# Tricks
 
 Interactive tutorials for plain-text skills that run in the browser.
 
@@ -9,9 +9,9 @@ Interactive tutorials for plain-text skills that run in the browser.
 - **Git**: 14 lessons (35 tasks) in the same terminal with a live commit graph: init, staging, commits, history, diffs, undoing, branches, merging, conflicts, `.gitignore`, stash, push and pull. Plus a sandbox and a cheat sheet.
 - **YAML & JSON**: 13 lessons (38 tasks) where you see what your YAML means as JSON while you type: types, quoting, lists, nesting, flow style, multi-line text, comments, anchors, JSON's rules and real config files. Plus a two-way converter and a cheat sheet.
 
-The course menu in the header moves between courses, and `#/home` lists them all. Add `?solo` to show one course on its own, without the site bar, logo or course menu: `/?solo#/regex`. Progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
+The course menu in the header moves between courses, and `#/home` lists them all. Add `?solo` to show one course on its own, without the site bar, logo or course menu: `/?solo#/regex`. Progress for each is saved in the browser. Formerly Caret, Vimbo and, before that, OpenVim; the repository and address keep the old name for now.
 
-Live at **https://openvim.adrianlam.com**.
+Live at **https://openvim.adrianlam.com**. It deploys as the Worker `tricks` (Workers static assets, `wrangler.jsonc`); `.assetsignore` keeps the tools, tests and docs off the site.
 
 Based on the original [OpenVim](https://github.com/egaga/openvim) by Henrik Huttunen (2011). This version is a full rewrite with a new Vim engine and design.
 
@@ -39,7 +39,7 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |
-| `icons/` | Favicon set (the adrianlam.com dog with the Caret badge, `caret` in the generator), made by mini-apps-shared's icon generator |
+| `icons/` | Favicon set (the adrianlam.com dog with the Tricks badge (a text caret), `caret` in the generator), made by mini-apps-shared's icon generator |
 | `dog.png` | A stable image path for the Markdown image lessons |
 | `_redirects`, `_headers` | Cloudflare Pages: old URLs redirect to `/`; hashed and versioned assets are cached forever |
 

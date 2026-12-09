@@ -1,5 +1,5 @@
 /*!
- * Caret Vim course content: lessons, challenges and the command reference.
+ * Tricks Vim course content: lessons, challenges and the command reference.
  *
  * Text notation (same as the engine tests): "|" separates lines, [x] marks
  * the cursor on x, [] marks a cursor on an empty line.
