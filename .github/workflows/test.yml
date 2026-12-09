@@ -29,6 +29,7 @@ jobs:
           node tools/check-lessons.js
           node tools/markdown-tests.js
           node tools/shell-tests.js
+          node tools/yaml-tests.js
       - name: Smoke test in Chrome
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.65

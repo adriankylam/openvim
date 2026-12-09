@@ -101,7 +101,21 @@ gitLessons.forEach((l, li) => {
 });
 console.log(`Git: ${gitLessons.length} lessons, ${gitTasks} tasks`);
 
-const ids = [lessons, mdLessons, regexLessons, shellLessons, gitLessons].flat().map((l) => l.id);
+// YAML & JSON course: the start isn't done (it may not even parse), the answer is.
+require(path.join(dir, mdFile('yaml'))); require(path.join(dir, mdFile('yaml-data')));
+const { yamlLessons, yamlCheck } = globalThis.OpenVim;
+let yTasks = 0;
+yamlLessons.forEach((l, li) => (l.tasks || []).forEach((t, ti) => {
+  yTasks++;
+  const where = `yaml L${li + 1} ${l.id} task ${ti + 1}`;
+  if (!t.answer || !(t.want !== undefined || t.check)) { bad++; console.log(`FAIL ${where}: needs an answer and want or check`); }
+  if (yamlCheck(t, t.start).ok) { bad++; console.log(`FAIL ${where}: already done at the start`); }
+  const r = yamlCheck(t, t.answer);
+  if (!r.ok) { bad++; console.log(`FAIL ${where}: the answer doesn't pass`, JSON.stringify(r.parsed)); }
+}));
+console.log(`YAML & JSON: ${yamlLessons.length} lessons, ${yTasks} tasks`);
+
+const ids = [lessons, mdLessons, regexLessons, shellLessons, gitLessons, yamlLessons].flat().map((l) => l.id);
 if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate lesson ids'); }
 console.log(`Markdown: ${mdLessons.length} lessons, ${mdTasks} tasks`);
 console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);
