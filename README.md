@@ -6,6 +6,7 @@ Interactive tutorials for plain-text skills that run in the browser.
 - **Markdown**: 18 lessons (50 tasks) with a live preview, a playground and a cheat sheet. It follows CommonMark plus GitHub's tables, task lists and strikethrough.
 
 - **Regex**: 16 lessons (43 tasks) from literal text to lookarounds and backreferences, a live tester and a cheat sheet.
+- **Shell**: 14 lessons (42 tasks) in a pretend terminal with a live file tree: moving around, files, redirection, wildcards, grep, pipes, find and chaining. Plus a free terminal and a cheat sheet.
 
 The course menu in the header moves between courses, and `#/home` lists them all. Progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
 
@@ -28,6 +29,8 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 | `assets/md-app.*.js` | The Markdown course pages: lessons, playground, cheat sheet |
 | `assets/course-kit.*.js` | The lesson page and task runner the text courses share. A course registers with `OpenVim.registerCourse(factory)` and gets `#/<id>/...` |
 | `assets/regex-data.*.js`, `regex-app.*.js` | Regex lessons and checker, and its pages |
+| `assets/shell.*.js` | The pretend shell: an in-memory file system and about 30 commands, with pipes, redirection, `&&` and wildcards. No DOM code |
+| `assets/shell-data.*.js`, `shell-app.*.js` | Shell lessons and checks, and the terminal pages |
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |
@@ -46,6 +49,7 @@ node tools/rev.js        # renames assets/*.js|css and updates index.html
 node tools/run-tests.js  # runs the engine tests
 node tools/check-lessons.js  # plays every Vim task and challenge through the engine, and checks every Markdown task
 node tools/markdown-tests.js # runs the Markdown engine tests
+node tools/shell-tests.js    # runs the pretend shell tests
 ```
 
 Internal names (`window.OpenVim`, the `openvim:v1` progress key) stay as they are, so nobody loses their progress.

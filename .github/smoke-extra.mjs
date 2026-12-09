@@ -28,4 +28,12 @@ export default async function (page, { name, colorScheme, fail }) {
   await page.waitForSelector('.rx-groups li');
   await page.goto(page.url().split('#')[0] + '#/home');
   if ((await page.locator('.course-card').count()) < 3) fail('Home page does not list the courses');
+  await page.goto(page.url().split('#')[0] + '#/shell/lesson/3');
+  await page.waitForSelector('.term-input');
+  await page.fill('.term-input', 'cd projects');
+  await page.press('.term-input', 'Enter');
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.task.solved').count())) fail('Shell lesson 3 task 1 did not complete');
+  await page.goto(page.url().split('#')[0] + '#/shell/playground');
+  await page.waitForSelector('.term-tree pre');
 }
