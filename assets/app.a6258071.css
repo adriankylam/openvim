@@ -868,3 +868,33 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
   .term { font-size: 13.5px; }
   .term-prompt .tp-user { display: none; }
 }
+
+/* ?solo: one course on its own, without the site bar, logo or course menu. */
+.solo .mini-bar, .solo .brand, .solo .course-menu-wrap, .solo .header-actions { display: none !important; }
+.solo .site-header { position: static; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.solo .header-inner { height: auto; padding-top: 10px; padding-bottom: 10px; }
+.solo .nav { order: 0; width: auto; padding: 0; }
+.solo[data-course="home"] .site-header { display: none; }
+.solo .course-list a.all, .solo a[href="#/home"] { display: none; }
+
+/* ---------- git ---------- */
+
+.term-wrap.git { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); }
+.gg-wrap { font-size: 0.82rem; }
+.gg-status { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-bottom: 8px; color: var(--muted); }
+.gg-status > span:not(:first-child) { padding: 0 6px; border-radius: 99px; background: var(--surface-2); }
+.gg-staged { color: var(--accent); }
+.gg-changed { color: var(--warn); }
+.gg-warn { color: var(--error); font-weight: 700; }
+.gg { display: flex; gap: 4px; max-height: 360px; overflow: auto; }
+.gg-svg { flex: none; }
+.gg-svg path { fill: none; stroke-width: 2; }
+.gg-svg circle { stroke-width: 2.5; }
+.gg-rows { min-width: 0; flex: 1; }
+.gg-row { display: flex; align-items: center; gap: 5px; white-space: nowrap; overflow: hidden; }
+.gg-id { background: none; padding: 0; color: var(--muted); font-size: 0.78rem; }
+.gg-msg { overflow: hidden; text-overflow: ellipsis; }
+.gg-ref { font: 600 0.7rem var(--mono); padding: 1px 6px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink); background: var(--surface-2); }
+.gg-ref.head { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.gg-ref.remote { color: #6c9cff; border-color: color-mix(in srgb, #6c9cff 50%, var(--line)); background: none; }
+@media (max-width: 760px) { .term-wrap.git { grid-template-columns: 1fr; } }

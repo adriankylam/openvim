@@ -185,7 +185,7 @@
     }
 
     exec(name, args, stdin) {
-      const fn = COMMANDS[name];
+      const fn = Object.prototype.hasOwnProperty.call(COMMANDS, name) ? COMMANDS[name] : null;
       if (!fn) return { err: `${name}: command not found\n` };
       try { return fn.call(this, args, stdin) || {}; } catch (e) { return { err: `${name}: ${e.message}\n` }; }
     }
@@ -426,6 +426,11 @@
     clear() { return { clear: true }; },
     man(args) { return { out: `No manual here, but ${args[0] ? `"${args[0]}"` : 'every command'} is in the cheat sheet. Most real commands also take --help.\n` }; }
   };
+
+  /** Add a command to every shell (the Git course adds git). fn(args, stdin) runs with this = the shell. */
+  Shell.addCommand = (name, fn) => { COMMANDS[name] = fn; };
+  Shell.flags = flags;
+  Shell.globToRe = globToRe;
 
   root.OpenVim = Object.assign(root.OpenVim || {}, { Shell, shellTokenize: tokenize });
 })(typeof window !== 'undefined' ? window : globalThis);

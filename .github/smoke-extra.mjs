@@ -36,4 +36,15 @@ export default async function (page, { name, colorScheme, fail }) {
   if (!(await page.locator('.task.solved').count())) fail('Shell lesson 3 task 1 did not complete');
   await page.goto(page.url().split('#')[0] + '#/shell/playground');
   await page.waitForSelector('.term-tree pre');
+  await page.goto(page.url().split('#')[0] + '#/git/lesson/1');
+  await page.waitForSelector('.term-input');
+  await page.fill('.term-input', 'git init');
+  await page.press('.term-input', 'Enter');
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.task.solved').count())) fail('Git lesson 1 task 1 did not complete');
+  await page.goto(page.url().split('#')[0] + '#/git/playground');
+  await page.waitForSelector('.gg-row');
+  await page.goto(page.url().split('#')[0].split('?')[0] + '?solo#/regex');
+  await page.waitForSelector('.rx-pat');
+  if (await page.locator('.site-header .brand').isVisible()) fail('?solo still shows the header');
 }
