@@ -54,7 +54,31 @@ regexLessons.forEach((l, li) => (l.tasks || []).forEach((t, ti) => {
 }));
 console.log(`Regex: ${regexLessons.length} lessons, ${rxTasks} tasks`);
 
-const ids = mdLessons.map((l) => l.id).concat(lessons.map((l) => l.id), regexLessons.map((l) => l.id));
+// Shell course: each task isn't done at the start, and its answer finishes it
+// on the last command. "keep" lessons carry one computer through all tasks.
+require(path.join(dir, mdFile('shell'))); require(path.join(dir, mdFile('shell-data')));
+const { shellLessons, shellFor } = globalThis.OpenVim;
+let shTasks = 0;
+shellLessons.forEach((l, li) => {
+  let sh = null;
+  (l.tasks || []).forEach((t, ti) => {
+    shTasks++;
+    const where = `shell L${li + 1} ${l.id} task ${ti + 1}`;
+    if (!l.keep || !sh) sh = shellFor(l, t);
+    if (!l.keep) sh.history = [];
+    if (t.check(sh)) { bad++; console.log(`FAIL ${where}: already done at the start`); }
+    const cmds = t.answer.split('\n');
+    cmds.forEach((c, i) => {
+      sh.run(c);
+      if (sh.last.err) { bad++; console.log(`FAIL ${where}: "${c}" said ${JSON.stringify(sh.last.err)}`); }
+      if (i < cmds.length - 1 && t.check(sh)) { bad++; console.log(`FAIL ${where}: done before the last command`); }
+    });
+    if (!t.check(sh)) { bad++; console.log(`FAIL ${where}: the answer doesn't finish it; got ${JSON.stringify(sh.last.out)} in ${sh.cwd}`); }
+  });
+});
+console.log(`Shell: ${shellLessons.length} lessons, ${shTasks} tasks`);
+
+const ids = [lessons, mdLessons, regexLessons, shellLessons].flat().map((l) => l.id);
 if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate lesson ids'); }
 console.log(`Markdown: ${mdLessons.length} lessons, ${mdTasks} tasks`);
 console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);
