@@ -40,7 +40,21 @@ mdLessons.forEach((l, li) => (l.tasks || []).forEach((t, ti) => {
   if (mdDone(t, t.start)) { bad++; console.log(`FAIL ${where}: already done at the start`); }
   if (!mdDone(t, t.check ? t.answer : t.goal)) { bad++; console.log(`FAIL ${where}: the answer doesn't pass`); }
 }));
-const ids = mdLessons.map((l) => l.id).concat(lessons.map((l) => l.id));
+// Regex course: every solution passes, and an empty pattern doesn't.
+require(path.join(dir, mdFile('regex-data')));
+const { Rx, regexLessons } = globalThis.OpenVim;
+let rxTasks = 0;
+regexLessons.forEach((l, li) => (l.tasks || []).forEach((t, ti) => {
+  rxTasks++;
+  const where = `regex L${li + 1} ${l.id} task ${ti + 1}`;
+  const r = Rx.check(t, t.answer);
+  if (!r.ok) { bad++; console.log(`FAIL ${where}: the solution doesn't pass`, r.error || r.found || r.out || JSON.stringify(r.rows)); }
+  if (Rx.check(t, { pattern: '' }).ok) { bad++; console.log(`FAIL ${where}: passes with no pattern`); }
+  if (!t.replace && Rx.check(t, { pattern: '.' }).ok) { bad++; console.log(`FAIL ${where}: passes with just .`); }
+}));
+console.log(`Regex: ${regexLessons.length} lessons, ${rxTasks} tasks`);
+
+const ids = mdLessons.map((l) => l.id).concat(lessons.map((l) => l.id), regexLessons.map((l) => l.id));
 if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate lesson ids'); }
 console.log(`Markdown: ${mdLessons.length} lessons, ${mdTasks} tasks`);
 console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);

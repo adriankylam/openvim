@@ -1,11 +1,13 @@
 # Caret
 
-Interactive Vim and Markdown tutorials that run in the browser.
+Interactive tutorials for plain-text skills that run in the browser.
 
 - **Vim**: 31 hands-on lessons (99 tasks), a practice editor with a live command reference, and 12 keystroke challenges.
 - **Markdown**: 18 lessons (50 tasks) with a live preview, a playground and a cheat sheet. It follows CommonMark plus GitHub's tables, task lists and strikethrough.
 
-A switch in the header moves between the two courses; progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
+- **Regex**: 16 lessons (43 tasks) from literal text to lookarounds and backreferences, a live tester and a cheat sheet.
+
+The course menu in the header moves between courses, and `#/home` lists them all. Progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
 
 Live at **https://openvim.adrianlam.com**.
 
@@ -24,6 +26,8 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 | `assets/markdown.*.js` | The Markdown engine: parser, safe HTML output, document comparison for checking tasks, and the editor's syntax colouring. No DOM code |
 | `assets/md-data.*.js` | Markdown lessons, cheat sheet and playground sample |
 | `assets/md-app.*.js` | The Markdown course pages: lessons, playground, cheat sheet |
+| `assets/course-kit.*.js` | The lesson page and task runner the text courses share. A course registers with `OpenVim.registerCourse(factory)` and gets `#/<id>/...` |
+| `assets/regex-data.*.js`, `regex-app.*.js` | Regex lessons and checker, and its pages |
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |
