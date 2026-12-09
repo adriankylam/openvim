@@ -1,5 +1,5 @@
 /*!
- * OpenVim content: lessons, challenges and the command reference.
+ * Vimbo content: lessons, challenges and the command reference.
  *
  * Text notation (same as the engine tests): "|" separates lines, [x] marks
  * the cursor on x, [] marks a cursor on an empty line.
@@ -68,7 +68,7 @@
     {
       id: 'words',
       title: 'Move by words: w, e, b',
-      keys: ['w', 'e', 'b', 'W', 'E', 'B'],
+      keys: ['w', 'e', 'b', 'ge', 'W', 'E', 'B'],
       body: `
         <p>Moving one character at a time is slow. Move by words instead:</p>
         <table class="keys">
@@ -82,6 +82,7 @@
         { prompt: 'Jump to <code>fox</code> with <kbd>w</kbd>.', start: '[T]he quick brown fox jumps over the lazy dog', goal: 'The quick brown [f]ox jumps over the lazy dog', keys: 'www' },
         { prompt: 'Move to the end of <code>jumps</code> with <kbd>e</kbd>.', start: 'The quick brown [f]ox jumps over the lazy dog', goal: 'The quick brown fox jump[s] over the lazy dog', keys: 'ee' },
         { prompt: 'Go back to <code>quick</code> with <kbd>b</kbd>.', start: 'The quick brown fox jump[s] over the lazy dog', goal: 'The [q]uick brown fox jumps over the lazy dog', keys: 'bbbb' },
+        { prompt: 'Go back to the end of <code>brown</code> with <kbd>g</kbd><kbd>e</kbd>.', start: 'The quick brown [f]ox', goal: 'The quick brow[n] fox', keys: 'ge' },
         { prompt: 'Use <kbd>W</kbd> to jump over the punctuation to <code>with</code>.', start: '[s]ome-thing, with punctuation', goal: 'some-thing, [w]ith punctuation', keys: 'W' }
       ]
     },
@@ -107,7 +108,8 @@
         <p><kbd>3</kbd><kbd>i</kbd><code>ha</code><kbd>Esc</kbd> gives <code>hahaha</code>. <kbd>4</kbd><kbd>0</kbd><kbd>i</kbd><code>-</code><kbd>Esc</kbd> draws a line of 40 dashes.</p>`,
       tasks: [
         { prompt: 'Insert ten dashes.', start: '[]', goal: '----------', keys: '10i-<Esc>' },
-        { prompt: 'Laugh three times before the <code>!</code>.', start: '[!]', goal: 'hahaha!', keys: '3iha<Esc>' }
+        { prompt: 'Laugh three times before the <code>!</code>.', start: '[!]', goal: 'hahaha!', keys: '3iha<Esc>' },
+        { prompt: 'Append <code> la</code> four times after the word with a count before <kbd>A</kbd>.', start: '[s]ing', goal: 'sing la la la la', keys: '4A la<Esc>' }
       ]
     },
     {
@@ -188,6 +190,23 @@
       ]
     },
     {
+      id: 'paragraphs',
+      title: 'Jump by paragraph: { and }',
+      keys: ['}', '{', 'd}'],
+      body: `
+        <p>A <strong>paragraph</strong> is a block of lines with a blank line before and after it. In code, that is usually a function or a group of related lines.</p>
+        <table class="keys">
+          <tr><td><kbd>}</kbd></td><td>to the blank line after this paragraph</td></tr>
+          <tr><td><kbd>{</kbd></td><td>to the blank line before it</td></tr>
+        </table>
+        <p>They are fast ways to move through a long file, and they work with operators: <kbd>d</kbd><kbd>}</kbd> deletes to the end of the paragraph.</p>`,
+      tasks: [
+        { prompt: 'Jump to the blank line after the first paragraph.', start: '[r]oses are red|violets are blue||sugar is sweet', goal: 'roses are red|violets are blue|[]|sugar is sweet', keys: '}' },
+        { prompt: 'Go down two paragraphs at once.', start: '[a]|b||c|d||e|f', goal: 'a|b||c|d|[]|e|f', keys: '2}' },
+        { prompt: 'Jump back up to the blank line above this paragraph.', start: 'one|two||three|f[o]ur', goal: 'one|two|[]|three|four', keys: '{' }
+      ]
+    },
+    {
       id: 'search',
       title: 'Search: /, ?, n, N',
       keys: ['/', '?', 'n', 'N'],
@@ -205,6 +224,24 @@
       ]
     },
     {
+      id: 'marks',
+      title: 'Marks: m and `',
+      keys: ['ma', '`a', "'a", '``'],
+      body: `
+        <p>A <strong>mark</strong> is a bookmark in the text. <kbd>m</kbd><kbd>a</kbd> drops mark <code>a</code> where the cursor is (any letter works). Later you can jump straight back:</p>
+        <table class="keys">
+          <tr><td><kbd>\`</kbd><kbd>a</kbd></td><td>jump to the exact spot of mark <code>a</code></td></tr>
+          <tr><td><kbd>'</kbd><kbd>a</kbd></td><td>jump to the start of mark <code>a</code>'s line</td></tr>
+          <tr><td><kbd>\`</kbd><kbd>\`</kbd></td><td>jump back to where you were before the last jump</td></tr>
+        </table>
+        <p>Marks are motions, so they work with operators: <kbd>d</kbd><kbd>'</kbd><kbd>a</kbd> deletes every line from here to mark <code>a</code>.</p>`,
+      tasks: [
+        { prompt: 'Mark <code>a</code> is already set on the <code>w</code> in <code>two</code>. Jump to it with <kbd>`</kbd><kbd>a</kbd>.', start: 'one|two|three|four|fi[v]e', setup: 'ggjlma', goal: 'one|t[w]o|three|four|five', keys: '`a' },
+        { prompt: 'Mark this line as <code>b</code> with <kbd>m</kbd><kbd>b</kbd>, jump to the top with <kbd>g</kbd><kbd>g</kbd>, then come back to the start of the marked line with <kbd>\'</kbd><kbd>b</kbd>.', start: 'alpha|beta|gam[m]a|delta', goal: 'alpha|beta|[g]amma|delta', keys: "mbgg'b" },
+        { prompt: 'Delete the three lines from <code>start</code> to <code>end</code>: mark the first line, go to the last one, then <kbd>d</kbd><kbd>\'</kbd><kbd>a</kbd>.', start: 'keep|[s]tart|middle|end|keep', goal: 'keep|keep', keys: "majjd'a" }
+      ]
+    },
+    {
       id: 'open-line',
       title: 'Open a new line: o and O',
       keys: ['o', 'O'],
@@ -212,7 +249,8 @@
         <p><kbd>o</kbd> opens a new line below the cursor and puts you in Insert mode. <kbd>O</kbd> opens one above. No need to go to the end of the line and press <kbd>Enter</kbd>.</p>`,
       tasks: [
         { prompt: 'Add <code>Two</code> on a new line below.', start: '[O]ne|Three', goal: 'One|Two|Three', keys: 'oTwo<Esc>' },
-        { prompt: 'Add <code>Second line</code> above the cursor.', start: 'First line|[T]hird line', goal: 'First line|Second line|Third line', keys: 'OSecond line<Esc>' }
+        { prompt: 'Add <code>Second line</code> above the cursor.', start: 'First line|[T]hird line', goal: 'First line|Second line|Third line', keys: 'OSecond line<Esc>' },
+        { prompt: 'Add three lines of <code>-</code> below with a count before <kbd>o</kbd>.', start: '[t]itle', goal: 'title|-|-|-', keys: '3o-<Esc>' }
       ]
     },
     {
@@ -225,6 +263,25 @@
         { prompt: 'Delete the extra <code>h</code>.', start: 'T[h]his has an extra letter.', goal: 'This has an extra letter.', keys: 'x' },
         { prompt: 'Delete the two extra <code>r</code>s before the cursor with <kbd>X</kbd>.', start: 'letterr[r]s', goal: 'letters', keys: 'XX' },
         { prompt: 'Delete the three <code>x</code>s at once.', start: 'What [x]xxis this?', goal: 'What is this?', keys: '3x' }
+      ]
+    },
+    {
+      id: 'join-indent',
+      title: 'Join and indent: J, >>, <<',
+      keys: ['J', 'gJ', '>>', '<<'],
+      body: `
+        <table class="keys">
+          <tr><td><kbd>J</kbd></td><td>join the next line onto this one, with a space</td></tr>
+          <tr><td><kbd>g</kbd><kbd>J</kbd></td><td>join without adding a space</td></tr>
+          <tr><td><kbd>&gt;</kbd><kbd>&gt;</kbd></td><td>indent the line</td></tr>
+          <tr><td><kbd>&lt;</kbd><kbd>&lt;</kbd></td><td>unindent the line</td></tr>
+        </table>
+        <p>Counts work as usual: <kbd>3</kbd><kbd>J</kbd> joins three lines and <kbd>3</kbd><kbd>&gt;</kbd><kbd>&gt;</kbd> indents three. <kbd>&gt;</kbd> is an operator too, so <kbd>&gt;</kbd><kbd>j</kbd> indents this line and the next.</p>`,
+      tasks: [
+        { prompt: 'Join the two lines into one sentence.', start: '[T]his sentence was|split in two.', goal: 'This sentence was split in two.', keys: 'J' },
+        { prompt: 'Join all three lines with one command.', start: '[r]ed|green|blue', goal: 'red green blue', keys: '3J' },
+        { prompt: 'Indent the two lines under <code>if</code>.', start: 'if ready:|[s]tart()|finish()', goal: 'if ready:|    start()|    finish()', keys: '2>>' },
+        { prompt: 'This line is indented too far. Unindent it.', start: 'def f():|        [r]eturn 1', goal: 'def f():|    return 1', keys: '<<' }
       ]
     },
     {
@@ -241,6 +298,37 @@
         { prompt: 'Capitalise <code>great</code> with <kbd>r</kbd>.', start: 'Vim is [g]reat', goal: 'Vim is Great', keys: 'rG' },
         { prompt: 'Type over <code>cats</code> with <code>dogs</code> using <kbd>R</kbd>.', start: 'I like [c]ats.', goal: 'I like dogs.', keys: 'Rdogs<Esc>' },
         { prompt: 'Make it shout with <kbd>~</kbd> (try a count).', start: '[v]im', goal: 'VIM', keys: '3~' }
+      ]
+    },
+    {
+      id: 'case',
+      title: 'Change case: gU, gu, g~',
+      keys: ['gU', 'gu', 'g~', 'gUU'],
+      body: `
+        <p><kbd>~</kbd> flips one character. To change the case of more, use the case <strong>operators</strong>, which take a motion or text object like <kbd>d</kbd> does:</p>
+        <table class="keys">
+          <tr><td><kbd>g</kbd><kbd>U</kbd></td><td>make uppercase</td></tr>
+          <tr><td><kbd>g</kbd><kbd>u</kbd></td><td>make lowercase</td></tr>
+          <tr><td><kbd>g</kbd><kbd>~</kbd></td><td>swap case</td></tr>
+        </table>
+        <p><kbd>g</kbd><kbd>U</kbd><kbd>i</kbd><kbd>w</kbd> uppercases the word under the cursor. Repeat the last letter for the whole line: <kbd>g</kbd><kbd>U</kbd><kbd>U</kbd>, <kbd>g</kbd><kbd>u</kbd><kbd>u</kbd>.</p>`,
+      tasks: [
+        { prompt: 'Uppercase the word <code>never</code>.', start: 'I will ne[v]er forget', goal: 'I will NEVER forget', keys: 'gUiw' },
+        { prompt: 'Stop shouting: lowercase the whole line.', start: '[P]LEASE STOP SHOUTING', goal: 'please stop shouting', keys: 'guu' },
+        { prompt: 'Swap the case of everything from the cursor to the end of the line.', start: 'hello [W]ORLD', goal: 'hello world', keys: 'g~$' }
+      ]
+    },
+    {
+      id: 'numbers',
+      title: 'Add and subtract: Ctrl-a, Ctrl-x',
+      keys: ['Ctrl-a', 'Ctrl-x'],
+      body: `
+        <p><kbd>Ctrl</kbd>+<kbd>a</kbd> adds one to the number under or after the cursor. <kbd>Ctrl</kbd>+<kbd>x</kbd> subtracts one. Give a count to add more: <kbd>5</kbd><kbd>Ctrl</kbd>+<kbd>a</kbd> adds 5.</p>
+        <p>The cursor doesn't have to be on the number. Vim finds the next one on the line, which makes these great inside macros.</p>`,
+      tasks: [
+        { prompt: 'Add one to the version number.', start: '[v]ersion = 2', goal: 'version = 3', keys: '<C-a>' },
+        { prompt: 'Make the margin 15 pixels.', start: 'margin: [1]0px;', goal: 'margin: 15px;', keys: '5<C-a>' },
+        { prompt: 'Take three off the count.', start: '[l]ives: 9', goal: 'lives: 6', keys: '3<C-x>' }
       ]
     },
     {
@@ -287,6 +375,25 @@
       ]
     },
     {
+      id: 'textobjects',
+      title: 'More text objects: aw, a", ap',
+      keys: ['daw', 'da"', 'dap', 'yap'],
+      body: `
+        <p>The <kbd>i</kbd> objects take what's <em>inside</em>. The <kbd>a</kbd> objects take <em>a</em> whole thing, including what surrounds it:</p>
+        <table class="keys">
+          <tr><td><kbd>a</kbd><kbd>w</kbd></td><td>a word and the space after it</td></tr>
+          <tr><td><kbd>a</kbd><kbd>"</kbd></td><td>a quoted string, quotes included</td></tr>
+          <tr><td><kbd>a</kbd><kbd>(</kbd></td><td>brackets and what's in them</td></tr>
+          <tr><td><kbd>a</kbd><kbd>p</kbd></td><td>a paragraph and the blank line after it</td></tr>
+        </table>
+        <p class="tip">Use <kbd>i</kbd> with <kbd>c</kbd> (you'll type a replacement) and <kbd>a</kbd> with <kbd>d</kbd> (you want the gap closed too).</p>`,
+      tasks: [
+        { prompt: 'Delete the word <code>very</code> and its space, from the middle of the word.', start: 'a ve[r]y good idea', goal: 'a good idea', keys: 'daw' },
+        { prompt: 'Delete the whole string, quotes and all.', start: 'print("[h]ello")', goal: 'print()', keys: 'da"' },
+        { prompt: 'Delete the first paragraph and the blank line after it.', start: 'old line|[o]ld line||new line', goal: 'new line', keys: 'dap' }
+      ]
+    },
+    {
       id: 'yank',
       title: 'Copy and paste: y and p',
       keys: ['yy', 'yw', 'p', 'P'],
@@ -299,6 +406,24 @@
         { prompt: 'Move <code>Second</code> above <code>Third</code>: delete it with <kbd>d</kbd><kbd>d</kbd>, then put it above with <kbd>P</kbd>.', start: 'First|Third|[S]econd', goal: 'First|Second|Third', keys: 'ddP' },
         { prompt: 'Yank the first word and put it before itself.', start: '[r]epeat after me', goal: 'repeat repeat after me', keys: 'ywP' },
         { prompt: 'Fix the typo by swapping two letters.', start: 't[e]h', goal: 'the', keys: 'xp' }
+      ]
+    },
+    {
+      id: 'registers',
+      title: 'Registers: "a, "0, "_',
+      keys: ['"ayy', '"ap', '"0p', '"_d'],
+      body: `
+        <p>Vim has many clipboards, called <strong>registers</strong>. Every yank and delete goes into the unnamed register, which is what <kbd>p</kbd> uses. Type <kbd>"</kbd> and a register name before a command to pick another one:</p>
+        <table class="keys">
+          <tr><td><kbd>"</kbd><kbd>a</kbd><kbd>y</kbd><kbd>y</kbd></td><td>yank the line into register <code>a</code> (any letter a to z)</td></tr>
+          <tr><td><kbd>"</kbd><kbd>a</kbd><kbd>p</kbd></td><td>put from register <code>a</code></td></tr>
+          <tr><td><kbd>"</kbd><kbd>0</kbd><kbd>p</kbd></td><td>put your last <em>yank</em>, even after deleting something</td></tr>
+          <tr><td><kbd>"</kbd><kbd>_</kbd><kbd>d</kbd><kbd>d</kbd></td><td>delete into the "black hole", so nothing is overwritten</td></tr>
+        </table>`,
+      tasks: [
+        { prompt: 'Yank the first line into register <code>a</code>, go to the last line, then put it below.', start: '[h]eader|body|body', goal: 'header|body|body|header', keys: '"ayyG"ap' },
+        { prompt: 'Yank the first line, delete the second, then put the yank (not the deletion) with <kbd>"</kbd><kbd>0</kbd><kbd>p</kbd>.', start: '[k]eep me|junk', goal: 'keep me|keep me', keys: 'yyjdd"0p' },
+        { prompt: 'Delete the junk line into the black hole, then put the line you yanked earlier.', start: 'copy me|[j]unk|end', setup: 'kyyj', goal: 'copy me|end|copy me', keys: '"_ddp' }
       ]
     },
     {
@@ -361,7 +486,8 @@
         <p class="tip">End a macro by moving to where the next run should start, like the next line.</p>`,
       tasks: [
         { prompt: 'Add <code>!</code> to every line: record <kbd>A</kbd><code>!</code><kbd>Esc</kbd><kbd>j</kbd> into <code>q</code>, then play it three times.', start: '[x]|x|x|x', goal: 'x!|x!|x!|x!', keys: 'qqA!<Esc>jq3@q' },
-        { prompt: 'Put a dot after each number. Start each run with <kbd>0</kbd> so it works on every line.', start: '[1] apple|2 banana|3 cherry|4 date', goal: '1. apple|2. banana|3. cherry|4. date', keys: 'qa0a.<Esc>jq3@a' }
+        { prompt: 'Put a dot after each number. Start each run with <kbd>0</kbd> so it works on every line.', start: '[1] apple|2 banana|3 cherry|4 date', goal: '1. apple|2. banana|3. cherry|4. date', keys: 'qa0a.<Esc>jq3@a' },
+        { prompt: 'Number the steps: record <kbd>y</kbd><kbd>y</kbd><kbd>p</kbd><kbd>Ctrl</kbd>+<kbd>a</kbd> into <code>w</code>, then play it twice more.', start: '[s]tep 1', goal: 'step 1|step 2|step 3|step 4', keys: 'qwyyp<C-a>q2@w' }
       ]
     },
     {
@@ -397,7 +523,8 @@
           <li>Most editors have a Vim mode: VS Code, JetBrains IDEs, Zed, Obsidian and more.</li>
           <li>Inside Vim, <code>:help</code> is excellent. Try <code>:help usr_02.txt</code>.</li>
         </ul>
-        <p>Keep practising here: the <a href="#/practice">Practice</a> page has a free editor with a live command reference, and <a href="#/challenges">Challenges</a> let you race for the fewest keystrokes.</p>`,
+        <p>Keep practising here: the <a href="#/practice">Practice</a> page has a free editor with a live command reference, and <a href="#/challenges">Challenges</a> let you race for the fewest keystrokes.</p>
+        <p class="tip">Found something that doesn't behave like Vim? <a href="https://github.com/adriankylam/openvim/issues/new" rel="noopener">Report it on GitHub</a>. The engine's own tests run at <a href="#/tests">#/tests</a>.</p>`,
       tasks: []
     }
   ];
