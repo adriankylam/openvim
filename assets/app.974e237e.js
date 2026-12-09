@@ -398,7 +398,7 @@
       <div class="row" style="margin-top:16px">
         <a class="btn primary" href="#/practice">Open the practice editor</a>
         <a class="btn" href="#/challenges">Try the challenges</a>
-        <a class="btn" href="#/markdown">Learn Markdown next</a>
+        <a class="btn" href="#/home">Pick another course</a>
         <span class="spacer"></span>
         <button type="button" class="btn ghost" id="reset-progress">Reset my progress</button>
       </div>`;
@@ -722,48 +722,94 @@
 
   /* ---------- router ---------- */
 
-  // Two courses share the page: Vim (#/, #/vim, #/lesson/3, #/practice,
-  // #/challenges) and Markdown (#/markdown/...). A bare visit opens the course
-  // used last.
+  // Courses share the page. Vim is built in (#/vim, #/lesson/3, #/practice,
+  // #/challenges); the others register through the course kit and live at
+  // #/<id>/... A bare visit opens the course used last, or the course list.
   const SITE = document.documentElement.dataset.site || 'Textbo';
-  const markdown = window.OpenVim.markdownCourse({
-    $, esc, store, save, mount, finePointer,
-    setCleanup: (fn) => { cleanup = fn; }
-  });
-  const VIM_NAV = [
-    { href: '#/vim', section: 'tutorial', label: 'Tutorial' },
-    { href: '#/practice', section: 'practice', label: 'Practice' },
-    { href: '#/challenges', section: 'challenges', label: 'Challenges' }
-  ];
-  const VIM_TITLES = { tutorial: 'Interactive Vim tutorial', practice: 'Practice Vim', challenges: 'Vim challenges', tests: 'Engine tests' };
-  let navCourse = null;
+  const ui = { $, esc, store, save, mount, finePointer, setCleanup: (fn) => { cleanup = fn; } };
+  const kit = window.OpenVim.makeKit(ui);
+  const vimCourse = {
+    id: 'vim',
+    name: 'Vim',
+    blurb: 'Edit text at the speed of thought with the keyboard-driven editor.',
+    lessons, state: store,
+    nav: [
+      { href: '#/vim', section: 'tutorial', label: 'Tutorial' },
+      { href: '#/practice', section: 'practice', label: 'Practice' },
+      { href: '#/challenges', section: 'challenges', label: 'Challenges' }
+    ],
+    titles: { tutorial: 'Interactive Vim tutorial', practice: 'Practice Vim', challenges: 'Vim challenges', tests: 'Engine tests' }
+  };
+  const courses = [vimCourse].concat((window.OpenVim.courseFactories || []).map((f) => f(ui, kit)));
+  const VIM_ROUTES = ['vim', 'lesson', 'practice', 'challenges', 'tests'];
+  let navCourse;
+
+  function courseProgress(c) {
+    const real = c.lessons.filter((l) => !l.final);
+    return { done: real.filter((l) => c.state.done && c.state.done[l.id]).length, total: real.length };
+  }
+
+  function renderHome() {
+    const cards = courses.map((c) => {
+      const p = courseProgress(c);
+      const started = p.done > 0;
+      return `<a class="course-card card" href="#/${c.id}">
+        <span class="course-name">${esc(c.name)}</span>
+        <span class="course-blurb">${esc(c.blurb)}</span>
+        <span class="course-meta"><span class="bar"><i style="width:${(p.done / p.total) * 100}%"></i></span><span>${p.done ? `${p.done} of ${p.total} lessons` : `${p.total} lessons`}</span></span>
+        <span class="course-go">${started ? 'Continue' : 'Start'} →</span>
+      </a>`;
+    }).join('');
+    mount(`
+      <div class="page-head home-head"><h1>Learn the plain-text tools</h1><p>Short, hands-on lessons that check your work as you type. Everything runs in your browser and your progress stays here.</p></div>
+      <div class="course-grid">${cards}</div>`);
+  }
+
+  function buildMenu(course) {
+    const wrap = $('.course-menu-wrap');
+    wrap.innerHTML = `<details class="course-menu">
+        <summary aria-label="Course: ${course ? esc(course.name) : 'all courses'}"><span>${course ? esc(course.name) : 'Courses'}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="course-list" role="list">
+          ${courses.map((c) => { const p = courseProgress(c); return `<a role="listitem" href="#/${c.id}"${course === c ? ' aria-current="true"' : ''}><strong>${esc(c.name)}</strong><small>${p.done ? `${p.done}/${p.total} done` : `${p.total} lessons`}</small></a>`; }).join('')}
+          <a role="listitem" href="#/home" class="all"${!course ? ' aria-current="true"' : ''}><strong>All courses</strong></a>
+        </div>
+      </details>`;
+    const menu = $('.course-menu', wrap);
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+  }
+  document.addEventListener('click', (e) => { const m = $('.course-menu[open]'); if (m && !m.contains(e.target)) m.open = false; });
+  document.addEventListener('keydown', (e) => { const m = $('.course-menu[open]'); if (m && e.key === 'Escape') { m.open = false; $('summary', m).focus(); } });
 
   function route() {
     const hash = location.hash.replace(/^#\/?/, '');
     const parts = hash.split('/');
-    if (!hash && store.course === 'markdown') { history.replaceState(null, '', '#/markdown'); route(); return; }
-    let section = 'tutorial';
-    const course = parts[0] === 'markdown' ? 'markdown' : 'vim';
-    if (course === 'markdown') section = markdown.route(parts.slice(1));
-    else if (parts[0] === 'practice') { section = 'practice'; renderPractice(); }
-    else if (parts[0] === 'challenges') { section = 'challenges'; if (parts[1]) renderChallenge(parts[1]); else renderChallenges(); }
-    else if (parts[0] === 'tests') { section = 'tests'; renderTests(); }
-    else if (parts[0] === 'lesson' && parts[1]) renderTutorial(lessonIndexFrom(parseInt(parts[1], 10) - 1));
-    else renderTutorial(lessonIndexFrom(store.lesson || 0));
-    if (store.course !== course) { store.course = course; save(); }
+    if (!hash) {
+      const last = courses.find((c) => c.id === store.course) || (Object.keys(store.done).length ? vimCourse : null);
+      history.replaceState(null, '', last ? '#/' + last.id : '#/home');
+      route(); return;
+    }
+    let course = courses.find((c) => c !== vimCourse && c.id === parts[0]) || null;
+    let section = 'home';
+    if (course) section = course.route(parts.slice(1));
+    else if (VIM_ROUTES.includes(parts[0])) {
+      course = vimCourse; section = 'tutorial';
+      if (parts[0] === 'practice') { section = 'practice'; renderPractice(); }
+      else if (parts[0] === 'challenges') { section = 'challenges'; if (parts[1]) renderChallenge(parts[1]); else renderChallenges(); }
+      else if (parts[0] === 'tests') { section = 'tests'; renderTests(); }
+      else if (parts[0] === 'lesson' && parts[1]) renderTutorial(lessonIndexFrom(parseInt(parts[1], 10) - 1));
+      else renderTutorial(lessonIndexFrom(store.lesson || 0));
+    } else renderHome();
+    if (course && store.course !== course.id) { store.course = course.id; save(); }
+    buildMenu(course);
     if (navCourse !== course) {
       navCourse = course;
-      $('.nav').innerHTML = (course === 'markdown' ? markdown.nav : VIM_NAV).map((n) => `<a href="${n.href}" data-section="${n.section}">${n.label}</a>`).join('');
-      document.querySelectorAll('.course-switch a').forEach((a) => {
-        if (a.dataset.course === course) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-      });
-      document.documentElement.dataset.course = course;
+      $('.nav').innerHTML = course ? course.nav.map((n) => `<a href="${n.href}" data-section="${n.section}">${n.label}</a>`).join('') : '';
+      document.documentElement.dataset.course = course ? course.id : 'home';
     }
     document.querySelectorAll('.nav a').forEach((a) => {
       if (a.dataset.section === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    const titles = Object.assign({}, VIM_TITLES, markdown.titles);
-    document.title = `${titles[section]} · ${SITE}`;
+    document.title = course ? `${course.titles[section]} · ${SITE}` : `${SITE}: learn Vim, Markdown and more plain-text skills`;
   }
 
   // Old URLs (/sandbox, /tests...) redirect to /?view=..., turned into a hash route here.

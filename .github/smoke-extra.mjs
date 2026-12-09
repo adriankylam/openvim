@@ -19,4 +19,13 @@ export default async function (page, { name, colorScheme, fail }) {
   await page.waitForSelector('.md-preview h1');
   await page.goto(page.url().split('#')[0] + '#/markdown/cheatsheet');
   await page.waitForSelector('.md-sheet');
+  await page.goto(page.url().split('#')[0] + '#/regex/lesson/4');
+  await page.waitForSelector('.rx-pat');
+  await page.fill('.rx-pat', 'gr[ae]y');
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.task.solved').count())) fail('Regex lesson 4 task 1 did not complete');
+  await page.goto(page.url().split('#')[0] + '#/regex/playground');
+  await page.waitForSelector('.rx-groups li');
+  await page.goto(page.url().split('#')[0] + '#/home');
+  if ((await page.locator('.course-card').count()) < 3) fail('Home page does not list the courses');
 }
