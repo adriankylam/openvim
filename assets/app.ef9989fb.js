@@ -1,5 +1,6 @@
 /*!
- * Vimbo (formerly OpenVim) app: tutorial, practice and challenges. Plain JS, no dependencies.
+ * App: the page, saved state and router, plus the Vim course (tutorial,
+ * practice and challenges). The Markdown course lives in md-app.js. Plain JS, no dependencies.
  */
 (function () {
   'use strict';
@@ -371,7 +372,7 @@
           <ol class="lesson-list">${list}</ol>
         </details>
         <article>
-          <p class="eyebrow">Lesson ${index + 1} of ${total}</p>
+          <p class="eyebrow">Vim · Lesson ${index + 1} of ${total}</p>
           <div class="lesson-head"><h1>${esc(lesson.title)}</h1></div>
           ${lesson.keys.length ? `<div class="chips">${lesson.keys.map((k) => `<kbd>${esc(k)}</kbd>`).join('')}</div>` : ''}
           <div class="lesson-body">${lesson.body}</div>
@@ -397,6 +398,7 @@
       <div class="row" style="margin-top:16px">
         <a class="btn primary" href="#/practice">Open the practice editor</a>
         <a class="btn" href="#/challenges">Try the challenges</a>
+        <a class="btn" href="#/markdown">Learn Markdown next</a>
         <span class="spacer"></span>
         <button type="button" class="btn ghost" id="reset-progress">Reset my progress</button>
       </div>`;
@@ -720,20 +722,48 @@
 
   /* ---------- router ---------- */
 
+  // Two courses share the page: Vim (#/, #/vim, #/lesson/3, #/practice,
+  // #/challenges) and Markdown (#/markdown/...). A bare visit opens the course
+  // used last.
+  const SITE = document.documentElement.dataset.site || 'Vimbo';
+  const markdown = window.OpenVim.markdownCourse({
+    $, esc, store, save, mount, finePointer,
+    setCleanup: (fn) => { cleanup = fn; }
+  });
+  const VIM_NAV = [
+    { href: '#/vim', section: 'tutorial', label: 'Tutorial' },
+    { href: '#/practice', section: 'practice', label: 'Practice' },
+    { href: '#/challenges', section: 'challenges', label: 'Challenges' }
+  ];
+  const VIM_TITLES = { tutorial: 'Interactive Vim tutorial', practice: 'Practice Vim', challenges: 'Vim challenges', tests: 'Engine tests' };
+  let navCourse = null;
+
   function route() {
     const hash = location.hash.replace(/^#\/?/, '');
     const parts = hash.split('/');
+    if (!hash && store.course === 'markdown') { history.replaceState(null, '', '#/markdown'); route(); return; }
     let section = 'tutorial';
-    if (parts[0] === 'practice') { section = 'practice'; renderPractice(); }
+    const course = parts[0] === 'markdown' ? 'markdown' : 'vim';
+    if (course === 'markdown') section = markdown.route(parts.slice(1));
+    else if (parts[0] === 'practice') { section = 'practice'; renderPractice(); }
     else if (parts[0] === 'challenges') { section = 'challenges'; if (parts[1]) renderChallenge(parts[1]); else renderChallenges(); }
     else if (parts[0] === 'tests') { section = 'tests'; renderTests(); }
     else if (parts[0] === 'lesson' && parts[1]) renderTutorial(lessonIndexFrom(parseInt(parts[1], 10) - 1));
     else renderTutorial(lessonIndexFrom(store.lesson || 0));
+    if (store.course !== course) { store.course = course; save(); }
+    if (navCourse !== course) {
+      navCourse = course;
+      $('.nav').innerHTML = (course === 'markdown' ? markdown.nav : VIM_NAV).map((n) => `<a href="${n.href}" data-section="${n.section}">${n.label}</a>`).join('');
+      document.querySelectorAll('.course-switch a').forEach((a) => {
+        if (a.dataset.course === course) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      document.documentElement.dataset.course = course;
+    }
     document.querySelectorAll('.nav a').forEach((a) => {
       if (a.dataset.section === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    const titles = { tutorial: 'Interactive Vim tutorial', practice: 'Practice Vim', challenges: 'Vim challenges', tests: 'Engine tests' };
-    document.title = section === 'tutorial' ? 'Vimbo: interactive Vim tutorial' : `${titles[section]} · Vimbo`;
+    const titles = Object.assign({}, VIM_TITLES, markdown.titles);
+    document.title = `${titles[section]} · ${SITE}`;
   }
 
   // Old URLs (/sandbox, /tests...) redirect to /?view=..., turned into a hash route here.
