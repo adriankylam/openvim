@@ -4,10 +4,10 @@ Interactive tutorials for plain-text skills that run in the browser.
 
 - **Vim**: 31 hands-on lessons (99 tasks), a practice editor with a live command reference, and 12 keystroke challenges.
 - **Markdown**: 18 lessons (50 tasks) with a live preview, a playground and a cheat sheet. It follows CommonMark plus GitHub's tables, task lists and strikethrough.
-
 - **Regex**: 16 lessons (43 tasks) from literal text to lookarounds and backreferences, a live tester and a cheat sheet.
 - **Shell**: 14 lessons (42 tasks) in a pretend terminal with a live file tree: moving around, files, redirection, wildcards, grep, pipes, find and chaining. Plus a free terminal and a cheat sheet.
 - **Git**: 14 lessons (35 tasks) in the same terminal with a live commit graph: init, staging, commits, history, diffs, undoing, branches, merging, conflicts, `.gitignore`, stash, push and pull. Plus a sandbox and a cheat sheet.
+- **YAML & JSON**: 13 lessons (38 tasks) where you see what your YAML means as JSON while you type: types, quoting, lists, nesting, flow style, multi-line text, comments, anchors, JSON's rules and real config files. Plus a two-way converter and a cheat sheet.
 
 The course menu in the header moves between courses, and `#/home` lists them all. Add `?solo` to show one course on its own, without the site bar, logo or course menu: `/?solo#/regex`. Progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
 
@@ -34,6 +34,8 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 | `assets/shell-data.*.js`, `shell-app.*.js` | Shell lessons and checks, and the terminal pages |
 | `assets/git.*.js` | The pretend Git, added to the pretend shell as `git`: commits, staging, branches, merges with conflicts, revert/reset, stash and a pretend `origin`. No DOM code |
 | `assets/git-data.*.js`, `git-app.*.js` | Git lessons and checks, and the pages with the commit graph |
+| `assets/yaml.*.js` | A YAML 1.2 reader for the parts people use (mappings, lists, scalars, quotes, block text, flow style, anchors and merges) with friendly errors, a YAML writer, and JSON errors with hints. No DOM code |
+| `assets/yaml-data.*.js`, `yaml-app.*.js` | YAML & JSON lessons and checks, and the editor with its live JSON pane and the converter |
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |

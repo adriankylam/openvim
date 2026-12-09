@@ -898,3 +898,34 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
 .gg-ref.head { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .gg-ref.remote { color: #6c9cff; border-color: color-mix(in srgb, #6c9cff 50%, var(--line)); background: none; }
 @media (max-width: 760px) { .term-wrap.git { grid-template-columns: 1fr; } }
+
+/* ---------- YAML & JSON ---------- */
+
+.y-out { padding: 12px 18px 16px; border-left: 1px solid var(--line); min-width: 0; overflow-x: auto; }
+.y-json { margin: 0; font: 14px/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); }
+.y-json .j-key { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.y-json .j-str { color: color-mix(in srgb, #2f8f5b 85%, var(--ink)); }
+.y-json .j-num { color: color-mix(in srgb, #c06a1b 85%, var(--ink)); }
+.y-json .j-bool, .y-json .j-null { color: color-mix(in srgb, #8a4fd1 85%, var(--ink)); font-weight: 600; }
+.y-yaml .h-key { color: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.y-yaml .h-str { color: color-mix(in srgb, #2f8f5b 85%, var(--ink)); }
+.y-yaml .h-num { color: color-mix(in srgb, #c06a1b 85%, var(--ink)); }
+.y-yaml .h-kw { color: color-mix(in srgb, #8a4fd1 85%, var(--ink)); font-weight: 600; }
+.y-yaml .h-mark, .y-yaml .h-comment { color: var(--muted); }
+.y-goal { margin-top: 6px; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--line); background: var(--bg); }
+.y-err { padding: 10px 12px; border-radius: 8px; background: color-mix(in srgb, #d64545 12%, var(--surface)); border: 1px solid color-mix(in srgb, #d64545 45%, var(--line)); color: var(--ink); font-size: 0.93rem; line-height: 1.5; }
+.y-err b { display: block; color: color-mix(in srgb, #d64545 80%, var(--ink)); margin-bottom: 2px; }
+.y-ed.bad .y-state { color: #ff8d8d; }
+.md-hl .h-key { color: #8cc4ff; }
+.md-hl .h-str { color: #7ee2a8; }
+.md-hl .h-num { color: #f2a65a; }
+.md-hl .h-kw { color: #e8c6ff; }
+.md-hl .h-flow { color: var(--ed-fg); }
+.md-hl .h-comment { color: var(--ed-dim); font-style: italic; }
+.md-hl .h-errline { background: rgba(255, 90, 90, 0.18); box-shadow: inset 3px 0 0 #ff6b6b; }
+.seg { display: inline-flex; gap: 0; }
+.seg .btn { border-radius: 0; }
+.seg .btn:first-child { border-radius: 10px 0 0 10px; }
+.seg .btn:last-child { border-radius: 0 10px 10px 0; margin-left: -1px; }
+#y-play { margin-top: 14px; }
+@media (max-width: 760px) { .y-out { border-left: 0; border-top: 1px solid var(--line); } }

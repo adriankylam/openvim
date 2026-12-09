@@ -44,6 +44,15 @@ export default async function (page, { name, colorScheme, fail }) {
   if (!(await page.locator('.task.solved').count())) fail('Git lesson 1 task 1 did not complete');
   await page.goto(page.url().split('#')[0] + '#/git/playground');
   await page.waitForSelector('.gg-row');
+  await page.goto(page.url().split('#')[0] + '#/yaml/lesson/1');
+  await page.waitForSelector('.y-ed textarea');
+  await page.fill('.y-ed textarea', 'name: Ada\ncity: Sydney');
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.task.solved').count())) fail('YAML lesson 1 task 1 did not complete');
+  await page.goto(page.url().split('#')[0] + '#/yaml/playground');
+  await page.waitForSelector('.y-out .y-json');
+  await page.click('[data-lang="json"]');
+  await page.waitForSelector('.y-out .y-yaml');
   await page.goto(page.url().split('#')[0].split('?')[0] + '?solo#/regex');
   await page.waitForSelector('.rx-pat');
   if (await page.locator('.site-header .brand').isVisible()) fail('?solo still shows the header');
