@@ -1,22 +1,40 @@
 # OpenVim
-Interactive tutorial for Vim. Initial version created and published in 2011.
 
-## What is OpenVim?
+An interactive Vim tutorial that runs in the browser: 24 hands-on lessons, a practice editor with a live command reference, and keystroke challenges.
 
-OpenVim is a web-based project to let people quickly have a taste what kind of an editor Vim is.
-Vim is considered to be very useful but can feel devastatingly opaque at first. Hopefully this tutorial makes people feel more comfortable to give it a chance.
+Live at **https://openvim.adrianlam.com**.
 
-OpenVim is based on a custom engine that interprets vim commands. 
-Fun fact: the engine operates directly on the dom but could be easily refactored to a model that is not view-dependent.
+Based on the original [OpenVim](https://github.com/egaga/openvim) by Henrik Huttunen (2011). This version is a full rewrite with a new Vim engine and design.
 
-## How to help?
+## How it's built
 
-If you want to help with actual code, look at the existing GitHub issues. Especially keybindings are hard for me to get right in different environments.
+Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 
-## License
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole site: Tutorial, Practice and Challenges are routes (`#/lesson/3`, `#/practice`, `#/challenges`) |
+| `assets/engine.*.js` | The Vim engine. A text model with no DOM code, so it runs in Node too |
+| `assets/data.*.js` | Lessons, challenges and the command reference |
+| `assets/app.*.js` | The UI: editor view, keyboard input (desktop, phone and IME), on-screen keyboard, pages |
+| `assets/app.*.css` | Styles, light and dark themes |
+| `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
+| `_redirects`, `_headers` | Cloudflare Pages: old URLs redirect to `/`; hashed assets are cached forever |
 
-MIT License.
+## Working on it
 
-## Contact
+Serve the folder with any static server, for example `python3 -m http.server`, and open http://localhost:8000.
 
-henrik.huttunen@gmail.com
+After changing anything in `assets/`, give the files new content-hash names so browsers pick up the change:
+
+```sh
+node tools/rev.js        # renames assets/*.js|css and updates index.html
+node tools/run-tests.js  # runs the engine tests
+```
+
+## Deploying
+
+Cloudflare Pages deploys the repository root as it is. Build command: none. Output directory: `/`.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -1,0 +1,17 @@
+# Old pages from the original OpenVim. Everything now lives at /.
+/tutorial            /                 301
+/tutorial.html       /                 301
+/sandbox             /?view=practice   301
+/sandbox.html        /?view=practice   301
+/twosandboxes        /?view=practice   301
+/twosandboxes.html   /?view=practice   301
+/problems            /?view=practice   301
+/problems.html       /?view=practice   301
+/tests               /?view=tests      301
+/tests.html          /?view=tests      301
+/development         /                 301
+/development.html    /                 301
+
+# Development files that don't need to be public.
+/tools/*             /                 301
+/README.md           /                 301
