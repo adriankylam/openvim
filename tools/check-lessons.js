@@ -78,7 +78,30 @@ shellLessons.forEach((l, li) => {
 });
 console.log(`Shell: ${shellLessons.length} lessons, ${shTasks} tasks`);
 
-const ids = [lessons, mdLessons, regexLessons, shellLessons].flat().map((l) => l.id);
+// Git course: same idea, with the repository found from the shell.
+require(path.join(dir, mdFile('git'))); require(path.join(dir, mdFile('git-data')));
+const { gitLessons, gitFor, Git } = globalThis.OpenVim;
+let gitTasks = 0;
+gitLessons.forEach((l, li) => {
+  let sh = null;
+  (l.tasks || []).forEach((t, ti) => {
+    gitTasks++;
+    const where = `git L${li + 1} ${l.id} task ${ti + 1}`;
+    if (!l.keep || !sh) sh = gitFor(l, t);
+    const done = () => t.check(Git.findRepo(sh), sh);
+    if (done()) { bad++; console.log(`FAIL ${where}: already done at the start`); }
+    const cmds = t.answer.split('\n');
+    cmds.forEach((c, i) => {
+      sh.run(c);
+      if (sh.last.err) { bad++; console.log(`FAIL ${where}: "${c}" said ${JSON.stringify(sh.last.err)}`); }
+      if (i < cmds.length - 1 && done()) { bad++; console.log(`FAIL ${where}: done before the last command`); }
+    });
+    if (!done()) { bad++; console.log(`FAIL ${where}: the answer doesn't finish it; got ${JSON.stringify(sh.last.out)}`); }
+  });
+});
+console.log(`Git: ${gitLessons.length} lessons, ${gitTasks} tasks`);
+
+const ids = [lessons, mdLessons, regexLessons, shellLessons, gitLessons].flat().map((l) => l.id);
 if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate lesson ids'); }
 console.log(`Markdown: ${mdLessons.length} lessons, ${mdTasks} tasks`);
 console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);

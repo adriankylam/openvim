@@ -814,6 +814,9 @@
 
   // Old URLs (/sandbox, /tests...) redirect to /?view=..., turned into a hash route here.
   const params = new URLSearchParams(location.search);
+  // ?solo shows one course on its own (for linking or embedding): no site bar,
+  // logo or course menu, just the course's own tabs. Hash links keep the query.
+  if (params.has('solo')) document.documentElement.classList.add('solo');
   if (params.has('view')) {
     const view = params.get('view');
     history.replaceState(null, '', location.pathname + (['practice', 'challenges', 'tests'].includes(view) ? '#/' + view : ''));

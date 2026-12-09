@@ -7,8 +7,9 @@ Interactive tutorials for plain-text skills that run in the browser.
 
 - **Regex**: 16 lessons (43 tasks) from literal text to lookarounds and backreferences, a live tester and a cheat sheet.
 - **Shell**: 14 lessons (42 tasks) in a pretend terminal with a live file tree: moving around, files, redirection, wildcards, grep, pipes, find and chaining. Plus a free terminal and a cheat sheet.
+- **Git**: 14 lessons (35 tasks) in the same terminal with a live commit graph: init, staging, commits, history, diffs, undoing, branches, merging, conflicts, `.gitignore`, stash, push and pull. Plus a sandbox and a cheat sheet.
 
-The course menu in the header moves between courses, and `#/home` lists them all. Progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
+The course menu in the header moves between courses, and `#/home` lists them all. Add `?solo` to show one course on its own, without the site bar, logo or course menu: `/?solo#/regex`. Progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
 
 Live at **https://openvim.adrianlam.com**.
 
@@ -31,6 +32,8 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 | `assets/regex-data.*.js`, `regex-app.*.js` | Regex lessons and checker, and its pages |
 | `assets/shell.*.js` | The pretend shell: an in-memory file system and about 30 commands, with pipes, redirection, `&&` and wildcards. No DOM code |
 | `assets/shell-data.*.js`, `shell-app.*.js` | Shell lessons and checks, and the terminal pages |
+| `assets/git.*.js` | The pretend Git, added to the pretend shell as `git`: commits, staging, branches, merges with conflicts, revert/reset, stash and a pretend `origin`. No DOM code |
+| `assets/git-data.*.js`, `git-app.*.js` | Git lessons and checks, and the pages with the commit graph |
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |
