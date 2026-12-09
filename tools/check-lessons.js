@@ -26,5 +26,22 @@ challenges.forEach((c) => {
   const want = parseMarked(c.target).text;
   if (vim.text() !== want) { bad++; console.log(`FAIL challenge ${c.id}: got ${JSON.stringify(vim.text())} want ${JSON.stringify(want)}`); }
 });
+// Markdown course: each task's start must not pass, and its goal (or answer) must.
+const mdFile = (p) => fs.readdirSync(dir).find(f => new RegExp('^' + p + '\\.([0-9a-f]{8}\\.)?js$').test(f));
+require(path.join(dir, mdFile('markdown'))); require(path.join(dir, mdFile('md-data')));
+const { Markdown, mdLessons } = globalThis.OpenVim;
+let mdTasks = 0;
+const mdDone = (t, src) => (t.check ? t.check(src, Markdown) : Markdown.same(src, t.goal));
+mdLessons.forEach((l, li) => (l.tasks || []).forEach((t, ti) => {
+  mdTasks++;
+  const where = `markdown L${li + 1} ${l.id} task ${ti + 1}`;
+  if (t.check && !t.answer) { bad++; console.log(`FAIL ${where}: open task without an answer`); }
+  if (!t.check && !t.goal) { bad++; console.log(`FAIL ${where}: no goal`); }
+  if (mdDone(t, t.start)) { bad++; console.log(`FAIL ${where}: already done at the start`); }
+  if (!mdDone(t, t.check ? t.answer : t.goal)) { bad++; console.log(`FAIL ${where}: the answer doesn't pass`); }
+}));
+const ids = mdLessons.map((l) => l.id).concat(lessons.map((l) => l.id));
+if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate lesson ids'); }
+console.log(`Markdown: ${mdLessons.length} lessons, ${mdTasks} tasks`);
 console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);
 process.exit(bad ? 1 : 0);

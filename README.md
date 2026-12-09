@@ -1,6 +1,11 @@
-# Vimbo
+# Caret
 
-An interactive Vim tutorial that runs in the browser: 31 hands-on lessons (99 tasks), a practice editor with a live command reference, and 12 keystroke challenges. Formerly called OpenVim; the repository and address keep the old name.
+Interactive Vim and Markdown tutorials that run in the browser.
+
+- **Vim**: 31 hands-on lessons (99 tasks), a practice editor with a live command reference, and 12 keystroke challenges.
+- **Markdown**: 18 lessons (50 tasks) with a live preview, a playground and a cheat sheet. It follows CommonMark plus GitHub's tables, task lists and strikethrough.
+
+A switch in the header moves between the two courses; progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
 
 Live at **https://openvim.adrianlam.com**.
 
@@ -12,14 +17,18 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site: Tutorial, Practice and Challenges are routes (`#/lesson/3`, `#/practice`, `#/challenges`) |
+| `index.html` | The whole site. Vim pages are `#/vim`, `#/lesson/3`, `#/practice`, `#/challenges`; Markdown pages are `#/markdown/lesson/3`, `#/markdown/playground`, `#/markdown/cheatsheet` |
 | `assets/engine.*.js` | The Vim engine. A text model with no DOM code, so it runs in Node too |
 | `assets/data.*.js` | Lessons, challenges and the command reference |
-| `assets/app.*.js` | The UI: editor view, keyboard input (desktop, phone and IME), on-screen keyboard, pages |
+| `assets/app.*.js` | The page, saved progress and router, plus the Vim course UI: editor view, keyboard input (desktop, phone and IME), on-screen keyboard |
+| `assets/markdown.*.js` | The Markdown engine: parser, safe HTML output, document comparison for checking tasks, and the editor's syntax colouring. No DOM code |
+| `assets/md-data.*.js` | Markdown lessons, cheat sheet and playground sample |
+| `assets/md-app.*.js` | The Markdown course pages: lessons, playground, cheat sheet |
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |
-| `icons/` | Favicon set (the adrianlam.com dog with the Vimbo badge), made by mini-apps-shared's icon generator |
+| `icons/` | Favicon set (the adrianlam.com dog with the Caret badge, `caret` in the generator), made by mini-apps-shared's icon generator |
+| `dog.png` | A stable image path for the Markdown image lessons |
 | `_redirects`, `_headers` | Cloudflare Pages: old URLs redirect to `/`; hashed and versioned assets are cached forever |
 
 ## Working on it
@@ -31,7 +40,8 @@ After changing anything in `assets/`, give the files new content-hash names so b
 ```sh
 node tools/rev.js        # renames assets/*.js|css and updates index.html
 node tools/run-tests.js  # runs the engine tests
-node tools/check-lessons.js  # plays every lesson task and challenge through the engine
+node tools/check-lessons.js  # plays every Vim task and challenge through the engine, and checks every Markdown task
+node tools/markdown-tests.js # runs the Markdown engine tests
 ```
 
 Internal names (`window.OpenVim`, the `openvim:v1` progress key) stay as they are, so nobody loses their progress.
