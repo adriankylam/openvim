@@ -377,7 +377,7 @@ table.keys td:nth-child(odd) { white-space: nowrap; }
 }
 .focus-hint {
   position: absolute;
-  right: 10px; top: 10px;
+  right: 80px; bottom: 5px;
   font: 600 0.75rem/1 var(--font);
   letter-spacing: 0.02em;
   color: var(--ed-bg);
