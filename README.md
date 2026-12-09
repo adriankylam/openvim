@@ -1,4 +1,4 @@
-# Textbo
+# Caret
 
 Interactive tutorials for plain-text skills that run in the browser.
 
@@ -34,7 +34,7 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |
-| `icons/` | Favicon set (the adrianlam.com dog with the Textbo badge, `textbo` in the generator), made by mini-apps-shared's icon generator |
+| `icons/` | Favicon set (the adrianlam.com dog with the Caret badge, `caret` in the generator), made by mini-apps-shared's icon generator |
 | `dog.png` | A stable image path for the Markdown image lessons |
 | `_redirects`, `_headers` | Cloudflare Pages: old URLs redirect to `/`; hashed and versioned assets are cached forever |
 

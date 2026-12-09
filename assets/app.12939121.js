@@ -725,7 +725,7 @@
   // Courses share the page. Vim is built in (#/vim, #/lesson/3, #/practice,
   // #/challenges); the others register through the course kit and live at
   // #/<id>/... A bare visit opens the course used last, or the course list.
-  const SITE = document.documentElement.dataset.site || 'Textbo';
+  const SITE = document.documentElement.dataset.site || 'Caret';
   const ui = { $, esc, store, save, mount, finePointer, setCleanup: (fn) => { cleanup = fn; } };
   const kit = window.OpenVim.makeKit(ui);
   const vimCourse = {
