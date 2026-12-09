@@ -17,6 +17,16 @@
 /README.md           /                 301
 
 # Icons moved to versioned files in /icons/ (December 2026).
-/favicon.svg           /icons/icon.v2.svg              301
-/apple-touch-icon.png  /icons/apple-touch-icon.v2.png  301
-/og-image.png          /og-image.v2.png                301
+/favicon.svg           /icons/icon.v3.svg              301
+/apple-touch-icon.png  /icons/apple-touch-icon.v3.png  301
+/og-image.png          /og-image.v3.png                301
+
+# Icons changed for the rename to Textbo (v3).
+/icons/icon.v2.svg              /icons/icon.v3.svg              301
+/icons/favicon.v2.ico           /icons/favicon.v3.ico           301
+/icons/apple-touch-icon.v2.png  /icons/apple-touch-icon.v3.png  301
+/icons/icon-192.v2.png          /icons/icon-192.v3.png          301
+/icons/icon-512.v2.png          /icons/icon-512.v3.png          301
+/icons/icon-32.v2.png           /icons/icon-32.v3.png           301
+/icons/maskable-512.v2.png      /icons/maskable-512.v3.png      301
+/og-image.v2.png                /og-image.v3.png                301

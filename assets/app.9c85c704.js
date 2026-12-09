@@ -725,7 +725,7 @@
   // Two courses share the page: Vim (#/, #/vim, #/lesson/3, #/practice,
   // #/challenges) and Markdown (#/markdown/...). A bare visit opens the course
   // used last.
-  const SITE = document.documentElement.dataset.site || 'Vimbo';
+  const SITE = document.documentElement.dataset.site || 'Textbo';
   const markdown = window.OpenVim.markdownCourse({
     $, esc, store, save, mount, finePointer,
     setCleanup: (fn) => { cleanup = fn; }

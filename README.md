@@ -1,11 +1,11 @@
-# Vimbo
+# Textbo
 
 Interactive Vim and Markdown tutorials that run in the browser.
 
 - **Vim**: 31 hands-on lessons (99 tasks), a practice editor with a live command reference, and 12 keystroke challenges.
 - **Markdown**: 18 lessons (50 tasks) with a live preview, a playground and a cheat sheet. It follows CommonMark plus GitHub's tables, task lists and strikethrough.
 
-A switch in the header moves between the two courses; progress for each is saved in the browser. Formerly called OpenVim; the repository and address keep the old name.
+A switch in the header moves between the two courses; progress for each is saved in the browser. Formerly Vimbo, and before that OpenVim; the repository and address keep the old name for now.
 
 Live at **https://openvim.adrianlam.com**.
 
@@ -27,7 +27,8 @@ Plain HTML, CSS and JavaScript. No framework, no dependencies, no build step.
 | `assets/app.*.css` | Styles, light and dark themes |
 | `assets/tests.*.js` | Engine tests, also runnable in the browser at `#/tests` |
 | `shared/` | The shared mini-apps site bar, theme and `?` shortcuts dialog, copied from [mini-apps-shared](https://github.com/adriankylam/mini-apps-shared). Don't edit it here |
-| `icons/` | Favicon set (the adrianlam.com dog with the Vimbo badge), made by mini-apps-shared's icon generator |
+| `icons/` | Favicon set (the adrianlam.com dog with the Textbo badge, `textbo` in the generator), made by mini-apps-shared's icon generator |
+| `dog.png` | A stable image path for the Markdown image lessons |
 | `_redirects`, `_headers` | Cloudflare Pages: old URLs redirect to `/`; hashed and versioned assets are cached forever |
 
 ## Working on it

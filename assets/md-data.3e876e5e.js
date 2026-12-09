@@ -183,12 +183,12 @@
       syntax: ['![alt](src)'],
       body: `
         <p>An image looks like a link with an exclamation mark in front. The text in brackets is the <strong>alt text</strong>, read out by screen readers and shown if the image can't load, so describe what's in it.</p>
-        <pre class="md-sample">![A sleepy dog](/icons/icon-192.v2.png "Our dog")</pre>
+        <pre class="md-sample">![A sleepy dog](/dog.png "Our dog")</pre>
         <p>Wrap an image in a link to make it clickable: <code>[![alt](image.png)](https://example.com)</code>.</p>`,
       tasks: [
-        { prompt: 'Show the image <code>/icons/icon-192.v2.png</code> with the alt text <em>A dog</em>.', start: 'Meet the mascot:\n\n', goal: 'Meet the mascot:\n\n![A dog](/icons/icon-192.v2.png)' },
-        { prompt: 'This image has no alt text. Describe it as <em>Dog logo</em>.', start: '![](/icons/icon-192.v2.png)', goal: '![Dog logo](/icons/icon-192.v2.png)' },
-        { prompt: 'Make the image a link to <code>https://adrianlam.com</code>.', start: '![A dog](/icons/icon-192.v2.png)', goal: '[![A dog](/icons/icon-192.v2.png)](https://adrianlam.com)' }
+        { prompt: 'Show the image <code>/dog.png</code> with the alt text <em>A dog</em>.', start: 'Meet the mascot:\n\n', goal: 'Meet the mascot:\n\n![A dog](/dog.png)' },
+        { prompt: 'This image has no alt text. Describe it as <em>Dog logo</em>.', start: '![](/dog.png)', goal: '![Dog logo](/dog.png)' },
+        { prompt: 'Make the image a link to <code>https://adrianlam.com</code>.', start: '![A dog](/dog.png)', goal: '[![A dog](/dog.png)](https://adrianlam.com)' }
       ]
     },
     {
@@ -297,7 +297,7 @@
       ['[text](https://example.com "Title")', 'Link with a title'],
       ['<https://example.com>', 'Address as a link'],
       ['[text][id]\n\n[id]: https://example.com', 'Reference link'],
-      ['![Alt text](/icons/icon-32.v2.png)', 'Image']
+      ['![Alt text](/dog.png)', 'Image']
     ]],
     ['Blocks', [
       ['> Quoted text', 'Blockquote'],
