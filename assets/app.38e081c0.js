@@ -451,6 +451,7 @@
 
     function finishLesson() {
       lessonDone = true;
+      if (!store.done[lesson.id] && window.MiniStats) window.MiniStats.event('lesson_done', 'vim/' + (index + 1));
       store.done[lesson.id] = true; save();
       const next = lessons[index + 1];
       keyboard.highlight(next ? 'Enter' : null);
