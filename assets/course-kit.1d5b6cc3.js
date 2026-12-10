@@ -57,6 +57,7 @@
     }
 
     function markDone({ lessons, state, index, base }) {
+      if (!state.done[lessons[index].id] && window.MiniStats) window.MiniStats.event('lesson_done', base.replace(/^#\//, '') + '/' + (index + 1));
       state.done[lessons[index].id] = true; save();
       const doneCount = lessons.filter((l) => state.done[l.id]).length;
       const link = document.querySelector(`.lesson-list a[href="${base}/lesson/${index + 1}"]`);
