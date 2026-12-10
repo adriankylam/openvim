@@ -929,3 +929,28 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
 .seg .btn:last-child { border-radius: 0 10px 10px 0; margin-left: -1px; }
 #y-play { margin-top: 14px; }
 @media (max-width: 760px) { .y-out { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* ---------- Vim cheat sheet ---------- */
+
+.vs-bar { margin-top: 14px; flex-wrap: wrap; }
+.vs-filter { flex: 1 1 260px; max-width: 420px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.vs-filter:focus { outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent); outline-offset: 1px; }
+.vs-lang-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; color: var(--muted); }
+.vs-lang { padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.vsheet { columns: 3 320px; column-gap: 18px; margin-top: 16px; }
+.vsheet[aria-busy="true"] { opacity: 0.5; }
+.vsheet section { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 18px; padding: 4px 16px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.vsheet h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); margin: 12px 0 6px; }
+.vsheet ul { list-style: none; margin: 0; padding: 0; }
+.vsheet li { display: grid; grid-template-columns: minmax(5.5em, max-content) 1fr; gap: 2px 12px; padding: 5px 0; border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); font-size: 0.92rem; line-height: 1.45; }
+.vsheet li:last-child { border-bottom: 0; }
+.vsheet li[hidden], .vsheet section[hidden], .vsheet .vs-tip[hidden] { display: none; }
+.vs-k { white-space: nowrap; }
+.vs-k kbd, .vs-d kbd, .vs-tip kbd { font: 0.84rem var(--mono); padding: 1px 6px; border-radius: 5px; background: var(--surface-2); border: 1px solid var(--line); border-bottom-width: 2px; color: var(--ink); }
+.vs-d { color: var(--ink); overflow-wrap: anywhere; }
+.vsheet code { font-size: 0.85em; }
+.vs-tip { display: block; margin: 8px 0 2px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); font-size: 0.86rem; line-height: 1.5; }
+.vs-tip p { margin: 4px 0 0; }
+.vs-tip strong { margin-right: 4px; }
+.vs-credit { font-size: 0.85rem; margin-top: 4px; }
+@media (max-width: 520px) { .vsheet li { grid-template-columns: 1fr; } .vs-k { white-space: normal; } }

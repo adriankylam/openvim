@@ -53,6 +53,13 @@ export default async function (page, { name, colorScheme, fail }) {
   await page.waitForSelector('.y-out .y-json');
   await page.click('[data-lang="json"]');
   await page.waitForSelector('.y-out .y-yaml');
+  await page.goto(page.url().split('#')[0] + '#/cheatsheet');
+  await page.waitForSelector('.vsheet section li');
+  await page.fill('.vs-filter', 'macro');
+  if ((await page.locator('.vsheet section:visible').count()) < 1) fail('Cheat sheet filter hides everything');
+  await page.selectOption('.vs-lang', 'de_de');
+  await page.waitForFunction(() => document.querySelector('#vs').lang === 'de');
+  await page.selectOption('.vs-lang', 'en_us');
   await page.goto(page.url().split('#')[0].split('?')[0] + '?solo#/regex');
   await page.waitForSelector('.rx-pat');
   if (await page.locator('.site-header .brand').isVisible()) fail('?solo still shows the header');
