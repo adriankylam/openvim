@@ -107,10 +107,11 @@ button { font: inherit; color: inherit; }
   border-bottom: 1px solid var(--line);
 }
 .header-inner {
-  max-width: 1200px;
+  max-width: calc(var(--mini-page, 1200px) + 2 * var(--mini-gutter, 20px));
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--mini-gutter, 20px);
   height: 58px;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   gap: 18px;
@@ -152,7 +153,10 @@ button { font: inherit; color: inherit; }
 
 /* ---------- layout ---------- */
 
-main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 20px 48px; }
+/* Page width and gutters come from the shared stylesheet (--mini-page and
+   friends): 1200px on a laptop, about three quarters of the window on big
+   monitors. */
+main { flex: 1; width: 100%; max-width: calc(var(--mini-page, 1200px) + 2 * var(--mini-gutter, 20px)); margin: 0 auto; padding: 28px var(--mini-gutter, 20px) 48px; box-sizing: border-box; }
 /* Wider screens have the shared site bar's theme button; phones keep this one. */
 @media (min-width: 641px) { #theme-toggle { display: none; } }
 
@@ -185,7 +189,21 @@ h1, h2, h3 { line-height: 1.25; letter-spacing: -0.015em; }
 
 /* ---------- tutorial ---------- */
 
-.tutorial { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 32px; align-items: start; }
+.tutorial { display: grid; grid-template-columns: var(--mini-side, 270px) minmax(0, 1fr); gap: var(--mini-gap, 32px); align-items: start; }
+/* Wide screens: the lesson text on the left, the task, editor and keyboard
+   beside it on the right (sticky), instead of one long narrow column. */
+@media (min-width: 1500px) {
+  .tutorial > article {
+    display: grid;
+    grid-template-columns: minmax(0, 68ch) minmax(0, 1fr);
+    grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: var(--mini-gap, 32px);
+    align-items: start;
+  }
+  .tutorial > article > * { grid-column: 1; }
+  .tutorial > article > #lesson-work { grid-column: 2; grid-row: 1 / -1; position: sticky; top: 82px; }
+  .tutorial > article > #lesson-work > :first-child { margin-top: 0; }
+}
 .lesson-nav { position: sticky; top: 82px; max-height: calc(100vh - 100px); overflow: auto; padding-right: 4px; }
 .lesson-nav summary { list-style: none; }
 .lesson-nav summary::-webkit-details-marker { display: none; }
