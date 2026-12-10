@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- shared site bar ---------- */
 
-/* Paint the shared bar and shortcuts dialog in Caret's own palette. The extra
+/* Paint the shared bar and shortcuts dialog in the site's own palette. The extra
    :root selectors outweigh the shared file's light/dark token blocks. */
 :root:root:root {
   --mini-bg: var(--bg);

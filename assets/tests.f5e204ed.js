@@ -1,5 +1,5 @@
 /*!
- * Caret Vim engine tests. Ported from the original OpenVim test suite, with
+ * Tricks Vim engine tests. Ported from the original OpenVim test suite, with
  * expectations corrected to match real Vim, plus new cases.
  *
  * Notation: "|" separates lines, [x] marks the cursor on x, [] marks a cursor

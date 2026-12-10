@@ -1,0 +1,9 @@
+// Tricks is a static site served by Workers static assets. No build step:
+// the repository root is the site, minus what .assetsignore leaves out.
+{
+  "name": "tricks",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./"
+  }
+}
