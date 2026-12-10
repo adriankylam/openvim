@@ -25,7 +25,7 @@
         </section>
         <section class="md-pane md-out" aria-label="Preview">
           <div class="md-pane-head"><span>Preview</span></div>
-          <div class="md-preview md-prose"></div>
+          <div class="md-preview md-prose" data-idp="md-"></div>
         </section>`;
       const ta = $('textarea', el); const hl = $('.md-hl', el); const out = $('.md-preview', el); const count = $('.md-count', el);
       let raf = 0;
@@ -33,7 +33,7 @@
         raf = 0;
         const v = ta.value;
         hl.innerHTML = M.highlight(v) + '\n ';
-        const html = M.toHtml(v);
+        const html = M.toHtml(v, { idPrefix: 'md-' });
         out.innerHTML = html || '<p class="md-empty">The preview shows up here.</p>';
         const words = (v.match(/\S+/g) || []).length;
         count.textContent = words === 1 ? '1 word' : `${words} words`;
@@ -97,7 +97,7 @@
         check: (t, src) => (t.check ? t.check(src, M) : M.same(src, t.goal)),
         goalHtml: (t) => (t.check
           ? `<div class="goal-preview">Goal: ${esc(t.want)}</div>`
-          : `<div class="goal-preview">Make the preview look like this:<div class="md-goal md-prose">${M.toHtml(t.goal)}</div></div>`),
+          : `<div class="goal-preview">Make the preview look like this:<div class="md-goal md-prose" data-idp="mdg-">${M.toHtml(t.goal, { idPrefix: 'mdg-' })}</div></div>`),
         answer: (t) => (t.check ? t.answer : t.goal),
         showLabel: 'Show one way to write it'
       }));
@@ -105,11 +105,27 @@
 
     /* ---------- cheat sheet ---------- */
 
-    const sheetHtml = () => kit.sheetHtml(cheatsheet, (src) => M.toHtml(src));
+    const sheetHtml = () => { let k = 0; return kit.sheetHtml(cheatsheet, (src) => { const p = `mds${++k}-`; return `<div data-idp="${p}">${M.toHtml(src, { idPrefix: p })}</div>`; }); };
+
+    /* Links to "#name" inside a rendered preview jump within that preview
+       (every preview puts its own prefix on ids), instead of changing the page. */
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (!a || a.getAttribute('href').startsWith('#/')) return;
+      const box = a.closest('[data-idp]'); if (!box) return;
+      e.preventDefault();
+      let name = a.getAttribute('href').slice(1);
+      try { name = decodeURIComponent(name); } catch (_) { /* keep it as typed */ }
+      const id = box.dataset.idp + name;
+      const target = [...box.querySelectorAll('[id],[name]')].find((n) => n.id === id || n.getAttribute('name') === id);
+      if (!target) return;
+      target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      target.classList.remove('md-jump'); void target.offsetWidth; target.classList.add('md-jump');
+    });
 
     function renderSheet() {
       mount(`
-        <div class="page-head"><h1>Markdown cheat sheet</h1><p>Everything from the lessons, with what each one turns into. It follows <a href="https://commonmark.org" target="_blank" rel="noopener">CommonMark</a> plus GitHub's tables, task lists and strikethrough.</p></div>
+        <div class="page-head"><h1>Markdown cheat sheet</h1><p>Everything from the lessons, with what each one turns into. It follows <a href="https://commonmark.org" target="_blank" rel="noopener">CommonMark</a> plus GitHub's tables, task lists, strikethrough, alerts and footnotes, and the common extended syntax. The extended lessons draw on <a href="https://www.markdownguide.org" target="_blank" rel="noopener">The Markdown Guide</a> by Matt Cone (CC BY-SA 4.0), retold in our own words.</p></div>
         <div class="card md-sheet-card">${sheetHtml()}</div>`);
     }
 

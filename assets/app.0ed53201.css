@@ -747,6 +747,36 @@ pre.md-sample, .md-answer {
 .md-prose th, .md-prose td { border: 1px solid var(--line); padding: 5px 12px; }
 .md-prose th { background: var(--surface-2); text-align: left; }
 .md-prose del { color: var(--muted); }
+.md-prose mark { background: color-mix(in srgb, #f5c542 45%, transparent); color: inherit; padding: 0 0.15em; border-radius: 3px; }
+.md-prose kbd { font: 0.82em var(--mono); padding: 1px 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface-2); }
+.md-prose sub, .md-prose sup { line-height: 0; }
+.md-prose dl { margin: 0.6em 0; }
+.md-prose dt { font-weight: 650; margin-top: 0.5em; }
+.md-prose dd { margin: 0.15em 0 0.3em 1.4em; }
+.md-prose details { margin: 0.6em 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.md-prose summary { cursor: pointer; font-weight: 600; }
+.md-prose details[open] summary { margin-bottom: 0.4em; }
+.md-prose figure { margin: 0.8em 0; text-align: center; }
+.md-prose figcaption { font-size: 0.85em; color: var(--muted); margin-top: 0.3em; }
+.md-prose .fnref { font-size: 0.75em; margin-left: 1px; }
+.md-prose .fnref a, .md-prose .fn-back { text-decoration: none; }
+.md-prose .footnotes { font-size: 0.88em; color: var(--muted); margin-top: 1.2em; }
+.md-prose .footnotes hr { margin: 0.6em 0; border-top-width: 1px; }
+.md-prose .footnotes li > p { margin: 0.2em 0; }
+.md-prose .md-jump { animation: md-jump 1.2s ease-out; border-radius: 4px; }
+@keyframes md-jump { from { background: color-mix(in srgb, var(--accent) 30%, transparent); } to { background: transparent; } }
+.md-prose blockquote.alert { --al: #3b82c4; border-left-color: var(--al); color: inherit; padding: 0.3em 0 0.3em 0.9em; }
+.md-prose blockquote.alert .alert-title { margin: 0 0 0.2em; font-weight: 650; color: var(--al); }
+.md-prose blockquote.alert .alert-title::before { margin-right: 0.4em; }
+.md-prose .alert-note .alert-title::before { content: "ℹ"; }
+.md-prose blockquote.alert-tip { --al: #2f9e6a; }
+.md-prose .alert-tip .alert-title::before { content: "✦"; }
+.md-prose blockquote.alert-important { --al: #8a5cd6; }
+.md-prose .alert-important .alert-title::before { content: "❖"; }
+.md-prose blockquote.alert-warning { --al: #c98a12; }
+.md-prose .alert-warning .alert-title::before { content: "▲"; }
+.md-prose blockquote.alert-caution { --al: #d0473c; }
+.md-prose .alert-caution .alert-title::before { content: "⬣"; }
 .md-goal { margin-top: 6px; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--line); background: var(--bg); color: var(--ink); }
 
 /* Cheat sheet. */
@@ -979,3 +1009,7 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
 .dk-ref { padding: 6px 24px 20px; margin-top: 12px; }
 .dk-ref h1, .dk-ref h2, .dk-ref h3 { scroll-margin-top: 70px; }
 .dk-ref pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Show code exactly as typed: some monospace fonts join -- and -> into one symbol.
+   Last in the file and important, because the font shorthand resets ligatures. */
+* { font-variant-ligatures: none !important; font-feature-settings: "calt" 0, "liga" 0 !important; }
