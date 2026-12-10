@@ -1,6 +1,9 @@
 // Extra smoke checks: in the Vim editor, ? is Vim's backward search, not the
 // shortcuts dialog; the Markdown course loads, and solving a task ticks it off.
 export default async function (page, { name, colorScheme, fail }) {
+  // The app switcher sits in the top-right corner at every size.
+  const apps = await page.locator('.mini-apps > summary').boundingBox();
+  if (!apps || Math.round(apps.y) !== 4 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
   if (name !== 'desktop' || colorScheme !== 'light') return;
   await page.goto(page.url().split('#')[0] + '#/practice');
   await page.waitForSelector('.editor');
@@ -87,4 +90,5 @@ export default async function (page, { name, colorScheme, fail }) {
   await page.goto(page.url().split('#')[0].split('?')[0] + '?solo#/regex');
   await page.waitForSelector('.rx-pat');
   if (await page.locator('.site-header .brand').isVisible()) fail('?solo still shows the header');
+  if (await page.locator('.mini-apps').isVisible()) fail('?solo still shows the app switcher');
 }
