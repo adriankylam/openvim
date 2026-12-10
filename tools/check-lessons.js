@@ -138,7 +138,30 @@ cmdLessons.forEach((l, li) => {
 });
 console.log(`Command Prompt: ${cmdLessons.length} lessons, ${cmdTasks} tasks`);
 
-const ids = [lessons, mdLessons, regexLessons, shellLessons, gitLessons, yamlLessons, cmdLessons].flat().map((l) => l.id);
+// Docker course: the pretend docker runs on the pretend shell; checks look at the engine.
+require(path.join(dir, mdFile('docker'))); require(path.join(dir, mdFile('docker-data')));
+const { dockerLessons, dockerFor, Docker } = globalThis.OpenVim;
+let dkTasks = 0;
+dockerLessons.forEach((l, li) => {
+  let sh = null;
+  (l.tasks || []).forEach((t, ti) => {
+    dkTasks++;
+    const where = `docker L${li + 1} ${l.id} task ${ti + 1}`;
+    if (!l.keep || !sh) sh = dockerFor(l, t);
+    const done = () => t.check(Docker.engine(sh), sh);
+    if (done()) { bad++; console.log(`FAIL ${where}: already done at the start`); }
+    const cmds = t.answer.split('\n');
+    cmds.forEach((c, i) => {
+      sh.run(c);
+      if (sh.last.err && !t.expectErr) { bad++; console.log(`FAIL ${where}: "${c}" said ${JSON.stringify(sh.last.err)}`); }
+      if (i < cmds.length - 1 && done()) { bad++; console.log(`FAIL ${where}: done before the last command`); }
+    });
+    if (!done()) { bad++; console.log(`FAIL ${where}: the answer doesn't finish it; got ${JSON.stringify(sh.last.out.slice(0, 400))}`); }
+  });
+});
+console.log(`Docker: ${dockerLessons.length} lessons, ${dkTasks} tasks`);
+
+const ids = [lessons, mdLessons, regexLessons, shellLessons, gitLessons, yamlLessons, dockerLessons, cmdLessons].flat().map((l) => l.id);
 if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate lesson ids'); }
 console.log(`Markdown: ${mdLessons.length} lessons, ${mdTasks} tasks`);
 console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);

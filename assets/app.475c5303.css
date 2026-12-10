@@ -954,3 +954,28 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
 .vs-tip strong { margin-right: 4px; }
 .vs-credit { font-size: 0.85rem; margin-top: 4px; }
 @media (max-width: 520px) { .vsheet li { grid-template-columns: 1fr; } .vs-k { white-space: normal; } }
+
+/* Docker course: the panel beside the terminal and the reference page. */
+.term-wrap.docker { grid-template-columns: minmax(0, 1fr) minmax(230px, 300px); }
+@media (max-width: 760px) { .term-wrap.docker { grid-template-columns: 1fr; } }
+.dk-wrap { font-size: 0.82rem; }
+.dk-h { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; }
+.dk-h:first-child { margin-top: 0; }
+.dk-list { list-style: none; margin: 0; padding: 0; }
+.dk-list li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 6px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.dk-list li:last-child { border-bottom: 0; }
+.dk-list li.muted { display: block; }
+.dk-name { font: 600 0.8rem var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; grid-column: 2; }
+.dk-list li > .dk-name:first-child { grid-column: 1 / 3; }
+.dk-meta { grid-column: 2 / 4; color: var(--muted); font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dk-list li > .dk-name:first-child + .dk-meta { grid-column: 3; grid-row: 1; }
+.dk-status { grid-column: 3; grid-row: 1; color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
+.dk-dot { grid-column: 1; width: 8px; height: 8px; border-radius: 50%; background: var(--line); align-self: center; }
+.dk-running { background: var(--accent); }
+.dk-paused { background: var(--warn); }
+.dk-exited { background: var(--muted); opacity: 0.6; }
+.dk-created { background: none; border: 1.5px solid var(--muted); }
+.dk-inside { margin-bottom: 8px; padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.dk-ref { padding: 6px 24px 20px; margin-top: 12px; }
+.dk-ref h1, .dk-ref h2, .dk-ref h3 { scroll-margin-top: 70px; }
+.dk-ref pre { white-space: pre-wrap; overflow-wrap: anywhere; }
