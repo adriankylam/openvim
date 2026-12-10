@@ -524,7 +524,7 @@
           <li>Inside Vim, <code>:help</code> is excellent. Try <code>:help usr_02.txt</code>.</li>
         </ul>
         <p>Keep practising here: the <a href="#/practice">Practice</a> page has a free editor with a live command reference, and <a href="#/challenges">Challenges</a> let you race for the fewest keystrokes.</p>
-        <p class="tip">Found something that doesn't behave like Vim? <a href="https://github.com/adriankylam/tricks/issues/new" rel="noopener">Report it on GitHub</a>. The engine's own tests run at <a href="#/tests">#/tests</a>.</p>`,
+        <p class="tip">The engine's own tests run at <a href="#/tests">#/tests</a>.</p>`,
       tasks: []
     }
   ];
