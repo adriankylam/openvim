@@ -11,7 +11,7 @@ Interactive tutorials for plain-text skills that run in the browser.
 
 The course menu in the header moves between courses, and `#/home` lists them all. Add `?solo` to show one course on its own, without the site bar, logo or course menu: `/?solo#/regex`. Progress for each is saved in the browser. Formerly Caret, Vimbo and, before that, OpenVim; the repository and address keep the old name for now.
 
-Live at **https://openvim.adrianlam.com**. It deploys as the Worker `tricks` (Workers static assets, `wrangler.jsonc`); `.assetsignore` keeps the tools, tests and docs off the site.
+Live at **https://tricks.adrianlam.com**. It deploys as the Worker `tricks` (Workers static assets, `wrangler.jsonc`); `.assetsignore` keeps the tools, tests and docs off the site.
 
 Based on the original [OpenVim](https://github.com/egaga/openvim) by Henrik Huttunen (2011). This version is a full rewrite with a new Vim engine and design.
 
