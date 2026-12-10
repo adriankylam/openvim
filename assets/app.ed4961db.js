@@ -702,6 +702,59 @@
 
   /* ---------- engine tests ---------- */
 
+  /* ---------- cheat sheet (from rtorr/vim-cheat-sheet, MIT) ---------- */
+
+  function renderSheet() {
+    const sheet = window.OpenVim.vimSheet;
+    const langs = sheet.langs;
+    mount(`
+      <div class="page-head"><h1>Vim cheat sheet</h1><p>Every common Vim command on one page, in ${langs.length} languages. Type to filter. Try any of them in <a href="#/practice">Practice</a>.</p></div>
+      <div class="toolbar vs-bar">
+        <input type="search" class="vs-filter" placeholder="Filter, e.g. paste or :w" aria-label="Filter commands" autocomplete="off" spellcheck="false">
+        <span class="spacer"></span>
+        <label class="vs-lang-label"><span>Language</span>
+          <select class="vs-lang">${langs.map(([id, , name]) => `<option value="${esc(id)}">${esc(name)}</option>`).join('')}</select></label>
+      </div>
+      <div class="vsheet" id="vs"></div>
+      <p class="vs-empty muted" hidden>No commands match.</p>
+      <p class="vs-credit muted">From <a href="https://github.com/rtorr/vim-cheat-sheet" target="_blank" rel="noopener">vim-cheat-sheet</a> by Richard Torruellas and its contributors and translators, used under the MIT licence.</p>`);
+    const box = $('#vs'); const filter = $('.vs-filter'); const select = $('.vs-lang');
+    let loading = 0;
+    function apply() {
+      const q = filter.value.trim().toLowerCase();
+      let shown = 0;
+      box.querySelectorAll('section').forEach((sec) => {
+        let any = false;
+        sec.querySelectorAll('li').forEach((li) => { const hit = !q || li.textContent.toLowerCase().includes(q); li.hidden = !hit; if (hit) any = true; });
+        sec.querySelectorAll('.vs-tip').forEach((tip) => { tip.hidden = !!q; });
+        const titleHit = q && $('h2', sec).textContent.toLowerCase().includes(q);
+        if (titleHit) { sec.querySelectorAll('li').forEach((li) => { li.hidden = false; }); any = true; }
+        sec.hidden = !any; if (any) shown++;
+      });
+      $('.vs-empty').hidden = shown > 0;
+    }
+    function show(data) {
+      box.innerHTML = data.html;
+      box.dir = data.dir; box.lang = data.tag;
+      apply();
+    }
+    function load(id) {
+      const n = ++loading;
+      if (id === 'en_us') { show(sheet.en); return; }
+      box.setAttribute('aria-busy', 'true');
+      fetch(sheet.base + id + '.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((d) => { if (n === loading) show(d); })
+        .catch(() => { if (n === loading) { show(sheet.en); select.value = 'en_us'; } })
+        .finally(() => box.removeAttribute('aria-busy'));
+    }
+    const pick = langs.some(([id]) => id === store.sheetLang) ? store.sheetLang : 'en_us';
+    select.value = pick;
+    load(pick);
+    select.addEventListener('change', () => { store.sheetLang = select.value === 'en_us' ? undefined : select.value; save(); load(select.value); });
+    filter.addEventListener('input', apply);
+    if (finePointer) filter.focus({ preventScroll: true });
+  }
+
   function renderTests() {
     mount('<div class="page-head"><h1>Engine tests</h1><p>Runs the Vim engine test suite in your browser. Each test starts from a text, presses keys, and compares the result with what real Vim does.</p></div><div id="tests-out"><p class="muted">Running…</p></div>');
     const run = () => {
@@ -736,12 +789,13 @@
     nav: [
       { href: '#/vim', section: 'tutorial', label: 'Tutorial' },
       { href: '#/practice', section: 'practice', label: 'Practice' },
-      { href: '#/challenges', section: 'challenges', label: 'Challenges' }
+      { href: '#/challenges', section: 'challenges', label: 'Challenges' },
+      { href: '#/cheatsheet', section: 'cheatsheet', label: 'Cheat sheet' }
     ],
-    titles: { tutorial: 'Interactive Vim tutorial', practice: 'Practice Vim', challenges: 'Vim challenges', tests: 'Engine tests' }
+    titles: { tutorial: 'Interactive Vim tutorial', practice: 'Practice Vim', challenges: 'Vim challenges', cheatsheet: 'Vim cheat sheet', tests: 'Engine tests' }
   };
   const courses = [vimCourse].concat((window.OpenVim.courseFactories || []).map((f) => f(ui, kit)));
-  const VIM_ROUTES = ['vim', 'lesson', 'practice', 'challenges', 'tests'];
+  const VIM_ROUTES = ['vim', 'lesson', 'practice', 'challenges', 'cheatsheet', 'tests'];
   let navCourse;
 
   function courseProgress(c) {
@@ -795,6 +849,7 @@
       course = vimCourse; section = 'tutorial';
       if (parts[0] === 'practice') { section = 'practice'; renderPractice(); }
       else if (parts[0] === 'challenges') { section = 'challenges'; if (parts[1]) renderChallenge(parts[1]); else renderChallenges(); }
+      else if (parts[0] === 'cheatsheet') { section = 'cheatsheet'; renderSheet(); }
       else if (parts[0] === 'tests') { section = 'tests'; renderTests(); }
       else if (parts[0] === 'lesson' && parts[1]) renderTutorial(lessonIndexFrom(parseInt(parts[1], 10) - 1));
       else renderTutorial(lessonIndexFrom(store.lesson || 0));
