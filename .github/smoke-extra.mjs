@@ -4,6 +4,11 @@ export default async function (page, { name, colorScheme, fail }) {
   // The app switcher sits in the top-right corner at every size.
   const apps = await page.locator('.mini-apps > summary').boundingBox();
   if (!apps || Math.round(apps.y) !== 4 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
+  // The Tricks icon sits beside the name and both link to all courses.
+  const icon = page.locator('.site-header .brand img.mini-brand-icon');
+  if (!(await icon.isVisible())) fail('the Tricks icon is not shown beside the name');
+  else if (!(await icon.evaluate((img) => img.complete && img.naturalWidth > 0))) fail('the Tricks icon did not load');
+  if ((await page.locator('.site-header .brand').getAttribute('href')) !== '#/home') fail('the Tricks icon + name should link to all courses');
   if (name !== 'desktop' || colorScheme !== 'light') return;
   await page.goto(page.url().split('#')[0] + '#/practice');
   await page.waitForSelector('.editor');
