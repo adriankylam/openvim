@@ -21,7 +21,7 @@
       <aside class="term-tree card" aria-label="${opts.sideLabel || 'Files'}"><div class="term-tree-head">${opts.sideLabel || 'Files'}</div><pre></pre></aside>`;
     const body = $('.term-body', el); const input = $('.term-input', el); const prompt = $('.term-prompt', el); const tree = $('.term-tree pre', el);
     let sh = null; let hist = []; let hp = 0;
-    const promptText = () => (sh.isCmd ? `<span class="tp-dir">${esc(sh.cwd)}</span>&gt;` : `<span class="tp-user">ada@laptop:</span><span class="tp-dir">${esc(sh.pretty(sh.cwd))}</span>$`);
+    const promptText = () => (sh.promptHtml && sh.promptHtml(esc)) || (sh.isCmd ? `<span class="tp-dir">${esc(sh.cwd)}</span>&gt;` : `<span class="tp-user">ada@laptop:</span><span class="tp-dir">${esc(sh.pretty(sh.cwd))}</span>$`);
     const sep = () => (sh.isCmd ? '\\' : '/');
 
     function drawTree() {
@@ -65,12 +65,13 @@
         e.preventDefault();
         const slash = Math.max(word.lastIndexOf('/'), sh.isCmd ? word.lastIndexOf('\\') : -1);
         const dirPart = word.slice(0, slash + 1); const start = word.slice(slash + 1);
-        const names = sh.list(dirPart || '.').filter((n) => (sh.isCmd ? n.toLowerCase().startsWith(start.toLowerCase()) : n.startsWith(start) && (start.startsWith('.') || !n.startsWith('.'))));
+        const fsh = sh.inside ? sh.inside.ctr.sh : sh; // inside a Docker container, complete its files
+        const names = fsh.list(dirPart || '.').filter((n) => (sh.isCmd ? n.toLowerCase().startsWith(start.toLowerCase()) : n.startsWith(start) && (start.startsWith('.') || !n.startsWith('.'))));
         if (!names.length) return;
         let common = names[0];
         for (const n of names) while (!(sh.isCmd ? n.toLowerCase().startsWith(common.toLowerCase()) : n.startsWith(common))) common = common.slice(0, -1);
         let done = dirPart + common;
-        if (names.length === 1) done += sh.isDir(dirPart + names[0]) ? sep() : ' ';
+        if (names.length === 1) done += fsh.isDir(dirPart + names[0]) ? sep() : ' ';
         else if (common === start) print(`<pre class="tl-out">${esc(names.join('  '))}</pre>`);
         input.value = v.slice(0, v.length - word.length) + done;
       } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); body.innerHTML = ''; }

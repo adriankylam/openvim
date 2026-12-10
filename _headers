@@ -10,6 +10,9 @@
 # The cheat sheet translations carry a version in their folder name (tools/build-vim-sheet.js).
 /vim-sheet/*
   Cache-Control: public, max-age=31536000, immutable
+# So do the Docker reference pages (tools/build-docker-ref.js).
+/docker-ref/v*
+  Cache-Control: public, max-age=31536000, immutable
 
 /*
   X-Content-Type-Options: nosniff
