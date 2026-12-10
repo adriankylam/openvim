@@ -2,19 +2,22 @@
 
 :root {
   color-scheme: light;
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --surface-2: #eeece5;
-  --ink: #1b1c20;
-  --muted: #5d6066;
-  --line: #dcd9cf;
-  --accent: #1d7f45;
-  --accent-strong: #166437;
-  --accent-ink: #ffffff;
-  --accent-soft: #e2f1e6;
+  /* Colours come from the shared mini-apps tokens (shared/mini.*.css), so
+     Tricks looks like Kibble, Latchkey and the rest. Only the code editor and
+     the warning/error colours are Tricks' own. */
+  --bg: var(--mini-bg);
+  --surface: var(--mini-surface);
+  --surface-2: var(--mini-surface-2);
+  --ink: var(--mini-text);
+  --muted: var(--mini-muted);
+  --line: var(--mini-line);
+  --accent: var(--mini-accent);
+  --accent-strong: var(--mini-accent-hover);
+  --accent-ink: var(--mini-accent-text);
+  --accent-soft: color-mix(in srgb, var(--mini-accent) 13%, var(--mini-surface));
   --warn: #9a5b00;
   --error: #b42318;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 4px 16px rgb(0 0 0 / 0.06);
+  --shadow: var(--mini-shadow);
 
   --ed-bg: #16181d;
   --ed-fg: #e7e5df;
@@ -28,26 +31,16 @@
   --ed-status: #1d2027;
   --ed-mode: #7ee2a8;
 
-  --radius: 12px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --radius: var(--mini-radius);
+  --font: var(--mini-font);
   --mono: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1114;
-  --surface: #171a1f;
-  --surface-2: #20242b;
-  --ink: #e8e6e1;
-  --muted: #9aa0a8;
-  --line: #2b3038;
-  --accent: #4cc27a;
-  --accent-strong: #6fd596;
-  --accent-ink: #0b1a10;
-  --accent-soft: #15301f;
+  --accent-soft: color-mix(in srgb, var(--mini-accent) 18%, var(--mini-surface));
   --warn: #e0a84a;
   --error: #ff7a6b;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 18px rgb(0 0 0 / 0.35);
   --ed-bg: #0b0d10;
   --ed-status: #14171c;
   --ed-line: #1d2127;
@@ -56,19 +49,9 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0f1114;
-    --surface: #171a1f;
-    --surface-2: #20242b;
-    --ink: #e8e6e1;
-    --muted: #9aa0a8;
-    --line: #2b3038;
-    --accent: #4cc27a;
-    --accent-strong: #6fd596;
-    --accent-ink: #0b1a10;
-    --accent-soft: #15301f;
+    --accent-soft: color-mix(in srgb, var(--mini-accent) 18%, var(--mini-surface));
     --warn: #e0a84a;
     --error: #ff7a6b;
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 18px rgb(0 0 0 / 0.35);
     --ed-bg: #0b0d10;
     --ed-status: #14171c;
     --ed-line: #1d2127;
@@ -110,19 +93,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- shared site bar ---------- */
 
-/* Paint the shared bar and shortcuts dialog in the site's own palette. The extra
-   :root selectors outweigh the shared file's light/dark token blocks. */
-:root:root:root {
-  --mini-bg: var(--bg);
-  --mini-surface: var(--surface);
-  --mini-surface-2: var(--surface-2);
-  --mini-text: var(--ink);
-  --mini-muted: var(--muted);
-  --mini-line: var(--line);
-  --mini-accent: var(--accent);
-  --mini-accent-hover: var(--accent-strong);
-  --mini-accent-text: var(--accent-ink);
-}
+/* The shared bar and ? dialog use the --mini-* tokens directly. */
 
 /* ---------- header ---------- */
 
@@ -155,7 +126,6 @@ button { font: inherit; color: inherit; }
   text-decoration: none;
 }
 .brand:hover { color: var(--ink); }
-.brand svg { width: 28px; height: 28px; flex: none; }
 .nav { display: flex; gap: 4px; margin-left: 8px; }
 .nav a {
   padding: 6px 12px;
@@ -523,7 +493,6 @@ table.keys td:nth-child(odd) { white-space: nowrap; }
 }
 @media (max-width: 640px) {
   .header-inner { padding: 0 12px; gap: 8px; }
-  .brand span { display: none; }
   .nav { margin-left: 0; }
   .nav a { padding: 6px 10px; font-size: 0.9rem; }
   main { padding: 18px 12px 36px; }
@@ -1013,3 +982,34 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
 /* Show code exactly as typed: some monospace fonts join -- and -> into one symbol.
    Last in the file and important, because the font shorthand resets ligatures. */
 * { font-variant-ligatures: none !important; font-feature-settings: "calt" 0, "liga" 0 !important; }
+
+/* ---------- mini-apps look ---------- */
+/* The header matches Kibble's (common/kibble.*.css there): the app name, then a boxed switch with the current page raised. */
+.site-header { background: color-mix(in srgb, var(--bg) 90%, transparent); }
+.brand { gap: 9px; font: 700 18px/1.2 var(--font); letter-spacing: -0.01em; }
+.nav, .course-switch {
+  gap: 2px; padding: 3px; min-width: 0;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+  scrollbar-width: none;
+}
+.nav:empty { display: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a, .course-switch a {
+  flex: none; padding: 5px 11px; border-radius: 7px;
+  font: 600 13px/1.4 var(--font); color: var(--muted); white-space: nowrap;
+}
+.nav a:hover, .course-switch a:hover { color: var(--ink); background: var(--bg); }
+.nav a[aria-current="page"], .course-switch a[aria-current="true"] {
+  color: var(--ink); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line);
+}
+.course-menu summary {
+  padding: 6px 9px 6px 12px; border-radius: 10px;
+  font: 600 13px/1.4 var(--font);
+}
+.course-menu summary:hover { border-color: var(--muted); }
+.course-list { border-radius: var(--radius); box-shadow: var(--shadow); }
+.course-card:hover { border-color: var(--accent); }
+@media (max-width: 640px) {
+  .nav { width: auto; padding: 3px; margin-bottom: 8px; overflow-x: auto; }
+  .nav a { padding: 5px 10px; font-size: 13px; }
+}
