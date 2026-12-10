@@ -493,7 +493,6 @@ table.keys td:nth-child(odd) { white-space: nowrap; }
 }
 @media (max-width: 640px) {
   .header-inner { padding: 0 12px; gap: 8px; }
-  .brand span { display: none; }
   .nav { margin-left: 0; }
   .nav a { padding: 6px 10px; font-size: 0.9rem; }
   main { padding: 18px 12px 36px; }
