@@ -262,11 +262,151 @@
       ]
     },
     {
+      id: 'md-extended',
+      title: 'Flavours, highlight, H₂O and x²',
+      syntax: ['==', '~', '^'],
+      body: `
+        <p>Markdown started in 2004 as a short description and a script, and it left many details open. So each app filled the gaps its own way, and those versions are called <strong>flavours</strong>.</p>
+        <ul>
+          <li><strong>CommonMark</strong> pins down the basics you've learned so far, so they work the same everywhere.</li>
+          <li><strong>GitHub Flavored Markdown</strong> adds tables, task lists, strikethrough, bare links, footnotes and alerts.</li>
+          <li>Many other apps (Obsidian, Typora, MkDocs, Pandoc and others) add more <strong>extended syntax</strong>, like the marks in this lesson. Support varies, so check your app before you rely on one.</li>
+        </ul>
+        <p>Three small ones: <code>==text==</code> <mark>highlights</mark> it, a tilde on each side lowers text (<code>H~2~O</code> gives H<sub>2</sub>O) and a caret on each side raises it (<code>x^2^</code> gives x<sup>2</sup>). Neither may contain a space.</p>
+        <p class="tip">Here a tilde pair only lowers text when it follows a letter or digit, like H~2~O. With a space in front, <code>~word~</code> is struck through, as on GitHub. GitHub has no highlight, subscript or superscript marks, but its HTML tags <code>&lt;mark&gt;</code>, <code>&lt;sub&gt;</code> and <code>&lt;sup&gt;</code> work (more on HTML soon).</p>`,
+      tasks: [
+        { prompt: 'Highlight <em>before Friday</em>.', start: 'Send the report before Friday.', goal: 'Send the report ==before Friday==.' },
+        { prompt: 'Lower the <em>2</em> so this reads as the formula for carbon dioxide.', start: 'Plants take in CO2.', goal: 'Plants take in CO~2~.' },
+        { prompt: 'Raise the <em>2</em> so it reads "metres squared".', start: 'The room is 12 m2.', goal: 'The room is 12 m^2^.' }
+      ]
+    },
+    {
+      id: 'md-emoji',
+      title: 'Emoji and special characters',
+      syntax: [':name:', '&copy;'],
+      body: `
+        <p>Many apps, GitHub and Slack among them, turn a name between colons into an emoji: <code>:rocket:</code> becomes 🚀 and <code>:white_check_mark:</code> becomes ✅. You can also paste the emoji itself, which works everywhere.</p>
+        <p>For symbols that are hard to type, use an HTML <strong>entity</strong>: an ampersand, a name and a semicolon. <code>&amp;copy;</code> gives ©, <code>&amp;rarr;</code> gives →, <code>&amp;deg;</code> gives ° and <code>&amp;nbsp;</code> is a space that never breaks across lines. Numbers work too: <code>&amp;#9731;</code> gives ☃.</p>
+        <p class="tip">Common names here: smile, tada, rocket, fire, bug, warning, bulb, memo, heart, +1, eyes, sparkles, white_check_mark and x. The full list differs by app.</p>`,
+      tasks: [
+        { prompt: 'Replace <em>(party)</em> with the <code>:tada:</code> emoji code.', start: 'We shipped version 2! (party)', goal: 'We shipped version 2! :tada:' },
+        { prompt: 'Replace <em>(c)</em> with the copyright sign, using <code>&amp;copy;</code>.', start: '(c) 2026 Weatherly', goal: '&copy; 2026 Weatherly' },
+        { prompt: 'Put an arrow between the two words with <code>&amp;rarr;</code>.', start: 'Draft Published', goal: 'Draft &rarr; Published' }
+      ]
+    },
+    {
+      id: 'md-footnotes',
+      title: 'Footnotes',
+      syntax: ['[^1]', '[^1]:'],
+      body: `
+        <p>A footnote keeps a side note out of the way. Put a marker like <code>[^1]</code> where the note belongs, and the note itself on its own line anywhere in the document, starting with the same marker and a colon:</p>
+        <pre class="md-sample">Vim was released in 1991.[^1]\n\n[^1]: It grew out of an earlier editor called Stevie.</pre>
+        <p>The notes are gathered at the bottom, numbered in the order they're used, with links both ways. The label can be a word too (<code>[^source]</code>); it never shows, so pick whatever helps you keep track.</p>
+        <p class="tip">Indent the lines that follow a note to give it more than one paragraph. A marker with no matching note stays as plain text.</p>`,
+      tasks: [
+        { prompt: 'Add a footnote <code>[^1]</code> after <em>1991.</em> whose text is <em>Bram Moolenaar wrote it.</em>', start: 'Vim was released in 1991.', goal: 'Vim was released in 1991.[^1]\n\n[^1]: Bram Moolenaar wrote it.' },
+        { prompt: 'Add a second footnote after <em>Neovim</em>: <em>A fork from 2014.</em>', start: 'Vim was released in 1991.[^1] Today many people use Neovim.\n\n[^1]: Bram Moolenaar wrote it.', goal: 'Vim was released in 1991.[^1] Today many people use Neovim.[^2]\n\n[^1]: Bram Moolenaar wrote it.\n[^2]: A fork from 2014.' },
+        { prompt: 'The marker uses a word, but its note is missing. Add the note: <em>Survey from 2025.</em>', start: 'Most developers use Markdown every week.[^survey]', goal: 'Most developers use Markdown every week.[^survey]\n\n[^survey]: Survey from 2025.' }
+      ]
+    },
+    {
+      id: 'md-heading-ids',
+      title: 'Heading IDs and a table of contents',
+      syntax: ['{#id}', '(#id)'],
+      body: `
+        <p>Most apps give every heading an <strong>ID</strong> so you can link to it. GitHub makes one from the text: lower case, punctuation dropped, spaces turned into hyphens. <code>## Getting Started!</code> gets <code>getting-started</code>. A second heading with the same text gets <code>-1</code> on the end.</p>
+        <p>Link to a heading with <code>#</code> and its ID: <code>[Jump to setup](#getting-started)</code>. A list of those links makes a <strong>table of contents</strong>.</p>
+        <p>Some apps let you choose the ID yourself by adding <code>{#my-id}</code> after the heading text. GitHub doesn't, but this preview does. Click a link in the preview to try it.</p>
+        <p class="tip">GitHub also builds a table of contents for you: the outline button at the top of a README lists every heading.</p>`,
+      tasks: [
+        { prompt: 'Give the heading the custom ID <code>setup</code>.', start: '## Installing on Windows', goal: '## Installing on Windows {#setup}' },
+        { prompt: 'Make <em>Skip to the FAQ</em> a link to the heading below, using the ID GitHub would give it.', start: 'Skip to the FAQ\n\n## Questions & Answers', goal: '[Skip to the FAQ](#questions--answers)\n\n## Questions & Answers' },
+        { prompt: 'Turn the list into a table of contents: link each item to its heading.', start: '- Install\n- Usage\n\n## Install\n\n## Usage', goal: '- [Install](#install)\n- [Usage](#usage)\n\n## Install\n\n## Usage' }
+      ]
+    },
+    {
+      id: 'md-deflists',
+      title: 'Definition lists',
+      syntax: [': '],
+      body: `
+        <p>A <strong>definition list</strong> pairs terms with what they mean, like a glossary. Write the term on one line and the meaning on the next, starting with a colon and a space:</p>
+        <pre class="md-sample">Commit\n: A saved snapshot of your files.\n\nBranch\n: A line of work that can split off and join back.</pre>
+        <p>A term can have more than one definition: give each its own <code>: </code> line. Many extended flavours support this; GitHub doesn't, so there you'd use bold text and a paragraph instead.</p>`,
+      tasks: [
+        { prompt: 'Make <em>Repository</em> a term and the next line its definition.', start: 'Repository\nA folder that Git keeps track of.', goal: 'Repository\n: A folder that Git keeps track of.' },
+        { prompt: 'Give <em>Merge</em> a second definition: <em>The commit that joins them.</em>', start: 'Merge\n: Joining two branches.', goal: 'Merge\n: Joining two branches.\n: The commit that joins them.' }
+      ]
+    },
+    {
+      id: 'md-alerts',
+      title: 'Callouts',
+      syntax: ['> [!NOTE]'],
+      body: `
+        <p>GitHub turns a blockquote into a coloured <strong>callout</strong> (it calls them alerts) when its first line is one of five labels:</p>
+        <pre class="md-sample">> [!NOTE]\n> Useful to know, even when skimming.</pre>
+        <p>The labels are <code>[!NOTE]</code>, <code>[!TIP]</code>, <code>[!IMPORTANT]</code>, <code>[!WARNING]</code> and <code>[!CAUTION]</code>. Put the label on a line of its own; the text goes on the lines after it.</p>
+        <p class="tip">Use them sparingly. A page full of warnings trains people to skip them. Obsidian and some docs sites have similar callouts with their own labels.</p>`,
+      tasks: [
+        { prompt: 'Turn this quote into a <em>NOTE</em> callout.', start: '> The free plan allows three projects.', goal: '> [!NOTE]\n> The free plan allows three projects.' },
+        { prompt: 'This should be a <em>WARNING</em>, not a tip.', start: '> [!TIP]\n> Deleting a project cannot be undone.', goal: '> [!WARNING]\n> Deleting a project cannot be undone.' }
+      ]
+    },
+    {
+      id: 'md-autolinks',
+      title: 'Stopping links and pipes in tables',
+      syntax: ['`url`', 'https\\:', '\\|'],
+      body: `
+        <p>GitHub and many other apps turn a bare web address into a link. When you want it as plain text, say for an example address, wrap it in backticks to show it as code, or escape the colon with a backslash: <code>https\\://example.com</code>.</p>
+        <p>In a table, a pipe <code>|</code> starts a new cell. To show a real pipe inside a cell, escape it as <code>\\|</code>. That works inside code in a cell too: <code>\`a \\| b\`</code>.</p>`,
+      tasks: [
+        { prompt: 'Stop the address from becoming a link. Keep the address in the text.', start: 'Replace https://example.com with your own site.', want: 'The text still shows https://example.com, but not as a link.', check: (src, M) => !has(src, M, 'link') && M.plain(M.parse(src).children.flatMap((b) => b.children || [])).includes('https://example.com'), answer: 'Replace `https://example.com` with your own site.' },
+        { prompt: 'The <em>Or</em> cell should show <code>a | b</code>, but the pipe makes an extra cell. Escape it.', start: '| Operator | Example |\n| --- | --- |\n| Or | a | b |', goal: '| Operator | Example |\n| --- | --- |\n| Or | a \\| b |' }
+      ]
+    },
+    {
+      id: 'md-html',
+      title: 'HTML in Markdown',
+      syntax: ['<kbd>', '<ins>', '<details>'],
+      body: `
+        <p>When Markdown has no syntax for something, you can write <strong>HTML</strong> straight into the text. Inline tags work in the middle of a line: <code>&lt;kbd&gt;Ctrl&lt;/kbd&gt;</code> shows a key, <code>&lt;ins&gt;</code> underlines, and <code>&lt;sub&gt;</code>, <code>&lt;sup&gt;</code> and <code>&lt;mark&gt;</code> lower, raise and highlight.</p>
+        <p>A block tag such as <code>&lt;div&gt;</code> or <code>&lt;details&gt;</code> must start its own line, and Markdown inside it only works after a blank line. <code>&lt;details&gt;</code> with a <code>&lt;summary&gt;</code> makes a section that opens when clicked:</p>
+        <pre class="md-sample">&lt;details&gt;\n&lt;summary&gt;Show the answer&lt;/summary&gt;\n\nIt's **42**.\n\n&lt;/details&gt;</pre>
+        <p class="tip">For safety, sites keep only a short list of tags and remove scripts, forms, iframes, event handlers and most styles. GitHub's list is strict; this preview's is similar. Anything removed here is shown as text so you can see it.</p>`,
+      tasks: [
+        { prompt: 'Show <em>Ctrl</em> and <em>C</em> as keys, each in its own <code>&lt;kbd&gt;</code> tag.', start: 'Press Ctrl+C to copy.', goal: 'Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to copy.' },
+        { prompt: 'Underline <em>not</em> with <code>&lt;ins&gt;</code>.', start: 'Please do not feed the dog.', goal: 'Please do <ins>not</ins> feed the dog.' },
+        { prompt: 'Make the hint fold away: wrap it in <code>&lt;details&gt;</code>, with <code>&lt;summary&gt;Hint&lt;/summary&gt;</code> as the first line inside.', start: 'Look under the mat.', goal: '<details>\n<summary>Hint</summary>\n\nLook under the mat.\n\n</details>' }
+      ]
+    },
+    {
+      id: 'md-html-tricks',
+      title: 'Handy HTML tricks',
+      syntax: ['<!-- -->', 'align', 'width', '<br>'],
+      body: `
+        <p>A few things people reach for HTML to do:</p>
+        <ul>
+          <li><strong>Comments</strong>: <code>&lt;!-- like this --&gt;</code> never show in the result. Handy for notes to yourself.</li>
+          <li><strong>Centring</strong>: <code>&lt;p align="center"&gt;</code> or <code>&lt;div align="center"&gt;</code>. Old, but it's what works on GitHub, where CSS is removed.</li>
+          <li><strong>Image size</strong>: <code>&lt;img src="logo.png" width="120"&gt;</code>. Markdown's image syntax has no size.</li>
+          <li><strong>Captions</strong>: wrap an image in <code>&lt;figure&gt;</code> and add <code>&lt;figcaption&gt;</code>.</li>
+          <li><strong>Line breaks and lists in table cells</strong>: a cell must stay on one line, so use <code>&lt;br&gt;</code>, or <code>&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code> written on that line.</li>
+          <li><strong>Colour</strong>: <code>&lt;span style="color: teal"&gt;</code> works in many apps (and here), but GitHub strips it.</li>
+          <li><strong>Opening a link in a new tab</strong>: Markdown can't ask for that; <code>&lt;a href="…" target="_blank"&gt;</code> can, where it's allowed. This site opens outside links in a new tab anyway.</li>
+          <li><strong>Videos</strong>: few sites allow players, so link a thumbnail image to the video instead: <code>[![Watch](thumb.jpg)](https://…)</code>.</li>
+        </ul>`,
+      tasks: [
+        { prompt: 'Hide the reminder from the preview by turning it into an HTML comment, but keep it in the text.', start: 'Welcome to the docs.\n\nTODO: add screenshots', want: 'The preview shows only the welcome line; the TODO stays in the source as a comment.', check: (src, M) => /<!--[\s\S]*TODO[\s\S]*-->/.test(src) && !M.toHtml(src).includes('TODO') && M.toHtml(src).includes('Welcome'), answer: 'Welcome to the docs.\n\n<!-- TODO: add screenshots -->' },
+        { prompt: 'Centre the title with <code>align="center"</code> on the <code>&lt;p&gt;</code>.', start: '<p>Weatherly</p>', goal: '<p align="center">Weatherly</p>' },
+        { prompt: 'Make the image 100 pixels wide with a <code>width</code> attribute.', start: '<img src="/icons/icon-192.v3.png" alt="Logo">', goal: '<img src="/icons/icon-192.v3.png" alt="Logo" width="100">' },
+        { prompt: 'Put <em>Mon–Fri</em> and <em>9 to 5</em> on two lines inside the one cell, using <code>&lt;br&gt;</code>.', start: '| Day | Hours |\n| --- | --- |\n| Open | Mon–Fri 9 to 5 |', goal: '| Day | Hours |\n| --- | --- |\n| Open | Mon–Fri<br>9 to 5 |' }
+      ]
+    },
+    {
       id: 'md-done',
       title: 'Cheat sheet',
       syntax: [],
       final: true,
-      body: '<p>You\'ve covered the Markdown that people use every day. Here it all is on one page. Try anything in the playground.</p>'
+      body: '<p>You\'ve covered the Markdown that people use every day, plus the extended syntax and HTML for when you need more. Here it all is on one page. Try anything in the playground.</p><p class="muted">The extended syntax and HTML lessons draw on <a href="https://www.markdownguide.org" target="_blank" rel="noopener">The Markdown Guide</a> by Matt Cone, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. The lessons are written in our own words.</p>'
     }
   ];
 
@@ -303,7 +443,27 @@
       ['> Quoted text', 'Blockquote'],
       ['```js\nlet a = 1;\n```', 'Code block with a language'],
       ['---', 'Horizontal rule'],
-      ['| A | B |\n| :-- | --: |\n| 1 | 2 |', 'Table, aligned left and right']
+      ['| A | B |\n| :-- | --: |\n| 1 | 2 |', 'Table, aligned left and right'],
+      ['> [!TIP]\n> Try the playground.', 'Callout (also NOTE, IMPORTANT, WARNING, CAUTION)']
+    ]],
+    ['Extended syntax', [
+      ['==highlight==', 'Highlight'],
+      ['H~2~O and x^2^', 'Subscript and superscript'],
+      [':tada: &copy; &rarr;', 'Emoji code and entities'],
+      ['Text.[^1]\n\n[^1]: The note.', 'Footnote'],
+      ['## Setup {#setup}\n\n[Go to setup](#setup)', 'Heading ID and a link to it'],
+      ['Term\n: Its meaning', 'Definition list'],
+      ['`https://example.com`', 'Address that isn\'t a link'],
+      ['| a \\| b |\n| --- |', 'Pipe inside a table cell']
+    ]],
+    ['HTML', [
+      ['<kbd>Ctrl</kbd>+<kbd>C</kbd>', 'Keys'],
+      ['<ins>underlined</ins>', 'Underline'],
+      ['<!-- hidden note -->', 'Comment, never shown'],
+      ['<p align="center">Centred</p>', 'Centre (works on GitHub)'],
+      ['<img src="/icons/icon-192.v3.png" alt="Logo" width="48">', 'Image with a size'],
+      ['<details>\n<summary>More</summary>\n\nHidden text.\n\n</details>', 'Section that opens on click'],
+      ['| Cell |\n| --- |\n| One<br>Two |', 'Line break in a table cell']
     ]]
   ];
 
@@ -328,6 +488,15 @@
     '| Left | Centre | Right |',
     '| :--- | :----: | ----: |',
     '| a    |   b    |     c |',
+    '',
+    '## Extras',
+    '',
+    'Some apps also know ==highlight==, H~2~O, x^2^ and :tada: emoji codes.[^1]',
+    '',
+    '> [!TIP]',
+    '> <kbd>Ctrl</kbd>+<kbd>A</kbd> selects everything in the editor.',
+    '',
+    '[^1]: Footnotes like this one are gathered at the bottom.',
     ''
   ].join('\n');
 

@@ -3,7 +3,7 @@
 Interactive tutorials for plain-text skills that run in the browser.
 
 - **Vim**: 31 hands-on lessons (99 tasks), a practice editor with a live command reference, 12 keystroke challenges, and a filterable cheat sheet in 40 languages (from [vim-cheat-sheet](https://github.com/rtorr/vim-cheat-sheet) by Richard Torruellas, MIT).
-- **Markdown**: 18 lessons (50 tasks) with a live preview, a playground and a cheat sheet. It follows CommonMark plus GitHub's tables, task lists and strikethrough.
+- **Markdown**: 28 lessons (75 tasks) with a live preview, a playground and a cheat sheet. It follows CommonMark plus GitHub's tables, task lists, strikethrough, alerts and footnotes, and the common extended syntax (heading IDs, definition lists, ==highlight==, H~2~O, x^2^, :emoji:) and safe HTML. The extended lessons draw on [The Markdown Guide](https://www.markdownguide.org) by Matt Cone (CC BY-SA 4.0), rewritten in our own words.
 - **Regex**: 16 lessons (43 tasks) from literal text to lookarounds and backreferences, a live tester and a cheat sheet.
 - **Shell**: 14 lessons (42 tasks) in a pretend terminal with a live file tree: moving around, files, redirection, wildcards, grep, pipes, find and chaining. Plus a free terminal and a cheat sheet.
 - **Git**: 14 lessons (35 tasks) in the same terminal with a live commit graph: init, staging, commits, history, diffs, undoing, branches, merging, conflicts, `.gitignore`, stash, push and pull. Plus a sandbox and a cheat sheet.
