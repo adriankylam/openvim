@@ -14,28 +14,29 @@
     el.className = 'term-wrap' + (opts.tall ? ' tall' : '');
     el.innerHTML = `
       <section class="term" aria-label="Terminal">
-        <div class="term-head"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">ada@laptop</span></div>
+        <div class="term-head"><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">${opts.title || 'ada@laptop'}</span></div>
         <div class="term-body" role="log" aria-live="polite"></div>
         <form class="term-line"><label class="term-prompt"></label><input class="term-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Command"><button type="submit" class="term-enter" aria-label="Run">⏎</button></form>
       </section>
       <aside class="term-tree card" aria-label="${opts.sideLabel || 'Files'}"><div class="term-tree-head">${opts.sideLabel || 'Files'}</div><pre></pre></aside>`;
     const body = $('.term-body', el); const input = $('.term-input', el); const prompt = $('.term-prompt', el); const tree = $('.term-tree pre', el);
     let sh = null; let hist = []; let hp = 0;
-    const promptText = () => `<span class="tp-user">ada@laptop:</span><span class="tp-dir">${esc(sh.pretty(sh.cwd))}</span>$`;
+    const promptText = () => (sh.isCmd ? `<span class="tp-dir">${esc(sh.cwd)}</span>&gt;` : `<span class="tp-user">ada@laptop:</span><span class="tp-dir">${esc(sh.pretty(sh.cwd))}</span>$`);
+    const sep = () => (sh.isCmd ? '\\' : '/');
 
     function drawTree() {
       const lines = [];
       const walk = (path, prefix) => {
-        const names = sh.list(path).filter((n) => !n.startsWith('.'));
+        const names = sh.list(path).filter((n) => (sh.isCmd ? !sh.hidden(path + sep() + n) : !n.startsWith('.')));
         names.forEach((n, i) => {
-          const p = path + '/' + n; const last = i === names.length - 1; const dir = sh.isDir(p);
+          const p = path + sep() + n; const last = i === names.length - 1; const dir = sh.isDir(p);
           const here = dir && sh.abs(p) === sh.cwd;
-          lines.push(`${prefix}${last ? '└─ ' : '├─ '}<span class="${dir ? 'tt-dir' : 'tt-file'}${here ? ' tt-here' : ''}">${esc(n)}${dir ? '/' : ''}</span>`);
+          lines.push(`${prefix}${last ? '└─ ' : '├─ '}<span class="${dir ? 'tt-dir' : 'tt-file'}${here ? ' tt-here' : ''}">${esc(n)}${dir ? sep() : ''}</span>`);
           if (dir) walk(p, prefix + (last ? '   ' : '│  '));
         });
       };
       walk(sh.home, '');
-      tree.innerHTML = `<span class="tt-dir${sh.cwd === sh.home ? ' tt-here' : ''}">~/</span>\n` + lines.join('\n') + (sh.cwd.startsWith(sh.home) ? '' : `\n\n<span class="muted">You're in ${esc(sh.cwd)}</span>`);
+      tree.innerHTML = `<span class="tt-dir${sh.cwd === sh.home ? ' tt-here' : ''}">${sh.isCmd ? esc(sh.home) + '\\' : '~/'}</span>\n` + lines.join('\n') + (sh.cwd.startsWith(sh.home) ? '' : `\n\n<span class="muted">You're in ${esc(sh.cwd)}</span>`);
     }
     function print(html) { body.insertAdjacentHTML('beforeend', html); body.scrollTop = body.scrollHeight; }
     function refresh() { prompt.innerHTML = promptText(); if (opts.side) opts.side(sh, $('.term-tree', el)); else drawTree(); }
@@ -47,7 +48,7 @@
       if (line.trim()) { hist.push(line); }
       hp = hist.length;
       print(`<div class="tl-cmd">${promptText()} ${esc(line)}</div>`);
-      if (line.trim() === 'clear') { body.innerHTML = ''; sh.run('clear'); refresh(); opts.onRun(sh); return; }
+      if (sh.isCmd ? /^\s*cls\s*$/i.test(line) : line.trim() === 'clear') { body.innerHTML = ''; sh.run('clear'); refresh(); opts.onRun(sh); return; }
       const r = sh.run(line);
       if (r.out) print(`<pre class="tl-out">${esc(r.out.replace(/\n$/, ''))}</pre>`);
       if (r.err) print(`<pre class="tl-err">${esc(r.err.replace(/\n$/, ''))}</pre>`);
@@ -62,14 +63,14 @@
         const v = input.value; const m = /(\S*)$/.exec(v); const word = m[1];
         if (!word && !v) return;
         e.preventDefault();
-        const slash = word.lastIndexOf('/');
+        const slash = Math.max(word.lastIndexOf('/'), sh.isCmd ? word.lastIndexOf('\\') : -1);
         const dirPart = word.slice(0, slash + 1); const start = word.slice(slash + 1);
-        const names = sh.list(dirPart || '.').filter((n) => n.startsWith(start) && (start.startsWith('.') || !n.startsWith('.')));
+        const names = sh.list(dirPart || '.').filter((n) => (sh.isCmd ? n.toLowerCase().startsWith(start.toLowerCase()) : n.startsWith(start) && (start.startsWith('.') || !n.startsWith('.'))));
         if (!names.length) return;
         let common = names[0];
-        for (const n of names) while (!n.startsWith(common)) common = common.slice(0, -1);
+        for (const n of names) while (!(sh.isCmd ? n.toLowerCase().startsWith(common.toLowerCase()) : n.startsWith(common))) common = common.slice(0, -1);
         let done = dirPart + common;
-        if (names.length === 1) done += sh.isDir(dirPart + names[0]) ? '/' : ' ';
+        if (names.length === 1) done += sh.isDir(dirPart + names[0]) ? sep() : ' ';
         else if (common === start) print(`<pre class="tl-out">${esc(names.join('  '))}</pre>`);
         input.value = v.slice(0, v.length - word.length) + done;
       } else if (e.key === 'l' && e.ctrlKey) { e.preventDefault(); body.innerHTML = ''; }

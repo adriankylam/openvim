@@ -115,7 +115,30 @@ yamlLessons.forEach((l, li) => (l.tasks || []).forEach((t, ti) => {
 }));
 console.log(`YAML & JSON: ${yamlLessons.length} lessons, ${yTasks} tasks`);
 
-const ids = [lessons, mdLessons, regexLessons, shellLessons, gitLessons, yamlLessons].flat().map((l) => l.id);
+// Command Prompt course: same idea as the shell, on the pretend cmd.exe.
+require(path.join(dir, mdFile('dos'))); require(path.join(dir, mdFile('dos-data')));
+const { cmdLessons, cmdFor } = globalThis.OpenVim;
+let cmdTasks = 0;
+cmdLessons.forEach((l, li) => {
+  let c = null;
+  (l.tasks || []).forEach((t, ti) => {
+    cmdTasks++;
+    const where = `cmd L${li + 1} ${l.id} task ${ti + 1}`;
+    if (!l.keep || !c) c = cmdFor(l, t);
+    let pre = false; try { pre = t.check(c); } catch (e) { pre = false; }
+    if (pre) { bad++; console.log(`FAIL ${where}: already done at the start`); }
+    const lines = t.answer.split('\n');
+    lines.forEach((x, i) => {
+      c.run(x);
+      if (c.last.err && !t.expectErr) { bad++; console.log(`FAIL ${where}: "${x}" said ${JSON.stringify(c.last.err)}`); }
+      if (i < lines.length - 1 && t.check(c)) { bad++; console.log(`FAIL ${where}: done before the last command`); }
+    });
+    if (!t.check(c)) { bad++; console.log(`FAIL ${where}: the answer doesn't finish it; got ${JSON.stringify(c.last.out)}`); }
+  });
+});
+console.log(`Command Prompt: ${cmdLessons.length} lessons, ${cmdTasks} tasks`);
+
+const ids = [lessons, mdLessons, regexLessons, shellLessons, gitLessons, yamlLessons, cmdLessons].flat().map((l) => l.id);
 if (new Set(ids).size !== ids.length) { bad++; console.log('FAIL duplicate lesson ids'); }
 console.log(`Markdown: ${mdLessons.length} lessons, ${mdTasks} tasks`);
 console.log(`${lessons.length} lessons, ${tasks} tasks, ${challenges.length} challenges, ${bad} failing`);

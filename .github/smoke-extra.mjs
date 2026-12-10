@@ -53,6 +53,14 @@ export default async function (page, { name, colorScheme, fail }) {
   await page.waitForSelector('.y-out .y-json');
   await page.click('[data-lang="json"]');
   await page.waitForSelector('.y-out .y-yaml');
+  await page.goto(page.url().split('#')[0] + '#/cmd/lesson/3');
+  await page.waitForSelector('.term-input');
+  await page.fill('.term-input', 'cd Documents');
+  await page.press('.term-input', 'Enter');
+  await page.waitForTimeout(200);
+  if (!(await page.locator('.task.solved').count())) fail('Command Prompt lesson 3 task 1 did not complete');
+  await page.goto(page.url().split('#')[0] + '#/cmd/playground');
+  await page.waitForSelector('.term-tree pre');
   await page.goto(page.url().split('#')[0] + '#/cheatsheet');
   await page.waitForSelector('.vsheet section li');
   await page.fill('.vs-filter', 'macro');
