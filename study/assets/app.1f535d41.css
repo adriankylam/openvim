@@ -84,9 +84,9 @@ a { color: var(--accent); }
 @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
 
 /* App header (same shape as Typefall's) */
-.app-header { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
-.header-inner { max-width: 1040px; margin: 0 auto; padding: 10px 20px; display: flex; align-items: center; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-weight: 750; font-size: 1.1rem; letter-spacing: -.01em; }
+.app-header { background: var(--bg); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; }
+.header-inner { max-width: 1040px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; }
 .nav { display: flex; gap: 4px; flex: 1; }
 .nav a { padding: 6px 12px; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 500; transition: background .2s, color .2s; }
 .nav a:hover { color: var(--ink); background: var(--surface-2); }
@@ -477,6 +477,7 @@ table.data { width: 100%; border-collapse: collapse; background: var(--surface);
 
 /* ?solo links */
 :root[data-solo] .mini-bar, :root[data-solo] .mini-apps, :root[data-solo] .brand, :root[data-solo] .section-menu-wrap { display: none !important; }
+:root[data-solo] .header-inner { padding-top: 10px; padding-bottom: 10px; }
 :root[data-solo="tab"] .nav { visibility: hidden; }
 :root[data-solo="tab"] .app-header { background: transparent; border-bottom: 0; position: static; }
 
@@ -496,10 +497,10 @@ table.data { width: 100%; border-collapse: collapse; background: var(--surface);
   .nav { margin-left: auto; }
   main { padding: 14px 12px 32px; }
   h1 { font-size: 1.6rem; }
-  .header-inner { gap: 8px; padding: 8px calc(52px + env(safe-area-inset-right)) 8px 12px; }
+  .header-inner { gap: 8px; padding: 0 calc(52px + env(safe-area-inset-right)) 0 calc(12px + env(safe-area-inset-left, 0px)); }
   /* The icon alone (.mini-brand--compact hides the name on phones). */
   .nav { gap: 2px; min-width: 0; }
-  .nav a { padding: 7px 10px; }
+  .nav a { padding: 7px 8px; }
   .nav-text, .nav a[data-view="options"] .nav-text { display: none; }
   .nav-icon { display: inline-block; }
   .hero { padding: 20px; border-radius: 18px; }
@@ -560,8 +561,8 @@ table.data { width: 100%; border-collapse: collapse; background: var(--surface);
 @media (max-width: 640px) { .qopt kbd { display: inline-block !important; } }
 .f-text .f-opts, .x-review .f-opts { padding-left: 0; margin: 14px 0 0; text-align: left; }
 
-/* The app switcher (shared stylesheet) sits on the same centre line as the
-   Cramble icon: the middle of the header row (10px padding + half the row);
-   phones have 8px padding. */
-:root { --app-icon-mid: 28px; }
-@media (max-width: 640px) { :root { --app-icon-mid: 27px; } }
+/* The header follows the standard every app shares (.mini-head in the shared
+   stylesheet): a full-width band on the page background with a line under
+   it and a 56px row with the icon centred, so the app switcher lines up with
+   it without setting --app-icon-mid. The shortcuts (?) button lives in the
+   app switcher's menu, so the header doesn't repeat it. */
