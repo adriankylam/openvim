@@ -151,7 +151,7 @@
     }
 
     function renderSheet() {
-      mount(`<div class="page-head"><h1>Shell cheat sheet</h1><p>The everyday commands from the lessons. They work the same in macOS Terminal, Linux, and Windows with WSL or Git Bash.</p></div>
+      mount(`<div class="page-head"><h1>Shell cheat sheet</h1><p>The everyday commands from the lessons. They work the same in macOS Terminal, Linux, and Windows with WSL or Git Bash.</p>${kit.printLink('shell')}</div>
         <div class="card md-sheet-card">${kit.sheetHtml(sheet, null, ['Command', 'Does'])}</div>`);
     }
 

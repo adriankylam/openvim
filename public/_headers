@@ -49,3 +49,7 @@
   Cache-Control: no-cache
 /typing/
   Cache-Control: no-cache
+/sheets/
+  Cache-Control: no-cache
+/sheets/index.html
+  Cache-Control: no-cache

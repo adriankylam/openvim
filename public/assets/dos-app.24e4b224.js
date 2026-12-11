@@ -64,7 +64,7 @@
     }
 
     function renderSheet() {
-      mount(`<div class="page-head"><h1>Command Prompt cheat sheet</h1><p>The DOS commands from the lessons. They work in cmd.exe on every version of Windows, and most of them in PowerShell too.</p></div>
+      mount(`<div class="page-head"><h1>Command Prompt cheat sheet</h1><p>The DOS commands from the lessons. They work in cmd.exe on every version of Windows, and most of them in PowerShell too.</p>${kit.printLink('cmd')}</div>
         <div class="card md-sheet-card">${kit.sheetHtml(sheet, null, ['Command', 'Does'])}</div>`);
     }
 
