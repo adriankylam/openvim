@@ -46,9 +46,9 @@ async function run(viewport, label) {
   const icon = page.locator('.brand img.mini-brand-icon');
   check(await icon.isVisible(), `${label}: the Tricks icon is shown beside the name`);
   check(await icon.evaluate((img) => img.complete && img.naturalWidth > 0), `${label}: the Tricks icon loads`);
-  check((await page.locator('.brand').getAttribute('href')) === '/#/home', `${label}: the icon + name link to all Tricks courses`);
+  check((await page.locator('.brand').getAttribute('href')) === '/#/home', `${label}: the icon + name link to Tricks home`);
   check((await page.textContent('.course-menu summary')).trim() === 'Study', `${label}: the section menu says Study`);
-  check(await page.locator('.course-list a[href="/typing/"]').count() === 1 && await page.locator('.course-list a[href="/#/vim"]').count() === 1, `${label}: the section menu links to Typing and the courses`);
+  check(await page.locator('.course-list a[href="/typing/"]').count() === 1 && await page.locator('.course-list a[href="/#/courses"]').count() === 1, `${label}: the section menu links to Typing and Courses`);
   await shot('home');
 
   // flashcards

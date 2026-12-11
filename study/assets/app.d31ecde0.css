@@ -476,7 +476,7 @@ table.data { width: 100%; border-collapse: collapse; background: var(--surface);
 .e-exam input[type="number"] { width: 90px; }
 
 /* ?solo links */
-:root[data-solo] .mini-bar, :root[data-solo] .mini-apps, :root[data-solo] .brand, :root[data-solo] .course-menu-wrap { display: none !important; }
+:root[data-solo] .mini-bar, :root[data-solo] .mini-apps, :root[data-solo] .brand, :root[data-solo] .section-menu-wrap { display: none !important; }
 :root[data-solo="tab"] .nav { visibility: hidden; }
 :root[data-solo="tab"] .app-header { background: transparent; border-bottom: 0; position: static; }
 

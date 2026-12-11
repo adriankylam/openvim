@@ -398,7 +398,7 @@
       <div class="row" style="margin-top:16px">
         <a class="btn primary" href="#/practice">Open the practice editor</a>
         <a class="btn" href="#/challenges">Try the challenges</a>
-        <a class="btn" href="#/home">Pick another course</a>
+        <a class="btn" href="#/courses">Pick another course</a>
         <span class="spacer"></span>
         <button type="button" class="btn ghost" id="reset-progress">Reset my progress</button>
       </div>`;
@@ -804,7 +804,8 @@
     return { done: real.filter((l) => c.state.done && c.state.done[l.id]).length, total: real.length };
   }
 
-  function renderHome() {
+  // #/courses: every course.
+  function renderCourses() {
     const cards = courses.map((c) => {
       const p = courseProgress(c);
       const started = p.done > 0;
@@ -817,20 +818,33 @@
     }).join('');
     mount(`
       <div class="page-head home-head"><h1>Learn the plain-text tools</h1><p>Short, hands-on lessons that check your work as you type. Everything runs in your browser and your progress stays here.</p></div>
-      <div class="course-grid">${cards}</div>
-      <h2 class="home-more">More ways to learn</h2>
-      <div class="course-grid">${window.TricksSections.sections.map((x) => `<a class="course-card card section-card" href="${x.href}">
+      <div class="course-grid">${cards}</div>`);
+  }
+
+  // #/home: the three sections of Tricks.
+  function renderHome() {
+    const done = courses.reduce((n, c) => n + courseProgress(c).done, 0);
+    const total = courses.reduce((n, c) => n + courseProgress(c).total, 0);
+    const meta = { courses: `${courses.length} courses · ${done ? `${done} of ${total} lessons done` : `${total} lessons`}` };
+    mount(`
+      <div class="page-head home-head"><h1>Learn by doing</h1><p>Hands-on courses, flashcards and typing practice. Everything runs in your browser and your progress stays here.</p></div>
+      <div class="course-grid section-grid">${window.TricksSections.sections.map((x) => `<a class="course-card card section-card" href="${x.id === 'courses' ? '#/courses' : x.href}">
         <span class="course-name">${esc(x.name)}</span>
         <span class="course-blurb">${esc(x.blurb)}</span>
+        ${meta[x.id] ? `<span class="course-meta"><span>${esc(meta[x.id])}</span></span>` : ''}
         <span class="course-go">Open ${esc(x.name)} →</span>
       </a>`).join('')}</div>`);
   }
 
-  // The section menu (assets/sections.*.js) is shared with Study and Typing.
-  function buildMenu(course) {
-    window.TricksSections.render($('.course-menu-wrap'), {
+  // The section picker (assets/sections.*.js) is shared with Study and
+  // Typing; the course picker only shows inside Courses.
+  function buildMenu(course, page) {
+    const inCourses = !!course || page === 'courses';
+    window.TricksSections.render($('.section-menu-wrap'), { current: inCourses ? 'courses' : null });
+    const wrap = $('.course-menu-wrap');
+    if (!inCourses) { wrap.replaceChildren(); return; }
+    window.TricksSections.renderCourses(wrap, {
       current: course ? course.id : null,
-      base: '',
       courses: courses.map((c) => { const p = courseProgress(c); return { id: c.id, name: c.name, note: p.done ? `${p.done}/${p.total} done` : `${p.total} lessons` }; })
     });
   }
@@ -854,9 +868,10 @@
       else if (parts[0] === 'tests') { section = 'tests'; renderTests(); }
       else if (parts[0] === 'lesson' && parts[1]) renderTutorial(lessonIndexFrom(parseInt(parts[1], 10) - 1));
       else renderTutorial(lessonIndexFrom(store.lesson || 0));
-    } else renderHome();
+    } else if (parts[0] === 'courses') { section = 'courses'; renderCourses(); }
+    else renderHome();
     if (course && store.course !== course.id) { store.course = course.id; save(); }
-    buildMenu(course);
+    buildMenu(course, section);
     if (navCourse !== course) {
       navCourse = course;
       $('.nav').innerHTML = course ? course.nav.map((n) => `<a href="${n.href}" data-section="${n.section}">${n.label}</a>`).join('') : '';
@@ -865,7 +880,7 @@
     document.querySelectorAll('.nav a').forEach((a) => {
       if (a.dataset.section === section) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
-    document.title = course ? `${course.titles[section]} · ${SITE}` : `${SITE}: learn Vim, Markdown and more plain-text skills`;
+    document.title = course ? `${course.titles[section]} · ${SITE}` : section === 'courses' ? `Courses · ${SITE}` : `${SITE}: learn by doing, with courses, flashcards and typing practice`;
   }
 
   // Old URLs (/sandbox, /tests...) redirect to /?view=..., turned into a hash route here.

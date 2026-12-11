@@ -46,9 +46,9 @@ async function run(viewport, label) {
   const mark = await page.locator('.brand img.mini-brand-icon').boundingBox();
   check(!!apps && !!mark && Math.abs((apps.y + apps.height / 2) - (mark.y + mark.height / 2)) <= 2 && Math.round(viewport.width - apps.x - apps.width) === 8, `${label}: the app switcher is in the top-right corner, in line with the icon`);
   check(await page.locator('.brand img.mini-brand-icon').evaluate((img) => img.complete && img.naturalWidth > 0), `${label}: the Tricks icon loads`);
-  check((await page.locator('.brand').getAttribute('href')) === '/#/home', `${label}: the icon links to all Tricks courses`);
+  check((await page.locator('.brand').getAttribute('href')) === '/#/home', `${label}: the icon links to Tricks home`);
   check((await page.textContent('.course-menu summary')).trim() === 'Typing', `${label}: the section menu says Typing`);
-  check(await page.locator('.course-list a[href="/study/"]').count() === 1, `${label}: the section menu links to Study`);
+  check(await page.locator('.course-list a[href="/study/"]').count() === 1 && await page.locator('.course-list a[href="/#/courses"]').count() === 1, `${label}: the section menu links to Study and Courses`);
   for (const a of await page.locator('.nav a').all()) {
     const box = await a.boundingBox();
     if (!box || box.x + box.width > viewport.width - 44) { check(false, `${label}: tab ${await a.getAttribute('data-view')} is cut off or under the app switcher`); break; }

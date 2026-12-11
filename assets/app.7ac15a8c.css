@@ -838,12 +838,12 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
 }
 
 /* ?solo: one course on its own, without the site bar, logo or course menu. */
-.solo .mini-bar, .solo .mini-apps, .solo .brand, .solo .course-menu-wrap, .solo .header-actions { display: none !important; }
+.solo .mini-bar, .solo .mini-apps, .solo .brand, .solo .section-menu-wrap, .solo .course-menu-wrap, .solo .header-actions { display: none !important; }
 .solo .site-header { position: static; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .solo .header-inner { height: auto; padding-top: 10px; padding-bottom: 10px; }
 .solo .nav { order: 0; width: auto; padding: 0; }
 .solo[data-course="home"] .site-header { display: none; }
-.solo .course-list a.all, .solo a[href="#/home"] { display: none; }
+.solo .course-list a.all, .solo a[href="#/home"], .solo a[href="#/courses"] { display: none; }
 
 /* ---------- git ---------- */
 
@@ -977,6 +977,9 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
   .site-header .header-inner { padding-right: calc(52px + env(safe-area-inset-right)); }
   .nav { width: auto; padding: 3px; margin-bottom: 8px; overflow-x: auto; }
   .nav a { padding: 5px 10px; font-size: 13px; }
+  /* The section and course pickers fill the first row; the theme button is
+     also in the app switcher's menu, so it steps aside on phones. */
+  .header-actions { display: none; }
 }
 
 /* The app switcher (shared stylesheet) sits on the same centre line as the
