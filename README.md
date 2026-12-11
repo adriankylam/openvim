@@ -23,7 +23,7 @@ Tricks was called OpenVim, then Vimbo, then Caret (the repo was `openvim`). Inte
 
 ## Run it locally
 
-Plain HTML, CSS and JavaScript, with no framework, dependencies or build step. The site is the repo root: serve it with any static server, for example `python3 -m http.server`, and open http://localhost:8000.
+Plain HTML, CSS and JavaScript, with no framework, dependencies or build step. The site is `public/`: run `npm run dev` (wrangler, which applies `_headers`), or any static server such as `python3 -m http.server -d public`, and open the address it prints. All paths below are inside `public/` unless they start with `tools/` or `.github/`.
 
 | Path | What it is |
 | --- | --- |
@@ -40,7 +40,7 @@ Plain HTML, CSS and JavaScript, with no framework, dependencies or build step. T
 | `shared/` | The shared mini-apps template (see below). Don't edit here |
 | `_headers`, `_redirects` | Cache rules (hashed and versioned files for a year) and redirects from old OpenVim pages and icon versions |
 
-**Changing a file.** Files in `assets/`, `study/assets/` and `typing/assets/` carry a content hash. After editing one (find it with a glob such as `assets/app.*.css`), run `node tools/rev.js` to rename it and update the pages and service workers.
+**Changing a file.** Files in `assets/`, `study/assets/` and `typing/assets/` carry a content hash. After editing one (find it with a glob such as `public/assets/app.*.css`), run `npm run rev` (`tools/rev.js`, the shared kit's copy) to rename it and update the pages and service workers.
 
 ## Tests
 
@@ -54,7 +54,7 @@ node tools/dos-tests.js
 node tools/docker-tests.js
 node --test tools/study-tests.js   # Study scheduling, answer checking, import and export
 npm install --no-save playwright-core
-node .github/smoke.mjs . .github/smoke-extra.mjs
+node .github/smoke.mjs public .github/smoke-extra.mjs
 node .github/smoke-study.mjs       # Study flows, served with the CSPs from _headers
 node .github/smoke-typing.mjs      # Typing flows, the same way
 ```
@@ -63,7 +63,7 @@ The smoke test opens the site in headless Chrome (desktop and phone, light and d
 
 ## Deploy
 
-The Cloudflare Worker `tricks` (static assets only, `wrangler.jsonc`, serving the repo root), deployed by Workers Builds on every push to `master`. `.assetsignore` keeps `tools/`, `.github/` and the Markdown files off the site. There is no workers.dev address and no preview URLs. Workers Builds doesn't build other branches, so check a branch with `npx wrangler deploy --dry-run`.
+The Cloudflare Worker `tricks` (static assets only, `wrangler.jsonc`, serving `public/`), deployed by Workers Builds on every push to `master`. Nothing outside `public/` is deployed. There is no workers.dev address and no preview URLs. Workers Builds doesn't build other branches, so CI runs `npx wrangler deploy --dry-run` (or `npm run check`).
 
 ## Shared look
 

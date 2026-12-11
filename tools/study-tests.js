@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 // asset names carry a content hash (tools/rev.js)
-const dir = path.join(__dirname, '..', 'study', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'study', 'assets');
 const asset = base => path.join(dir, fs.readdirSync(dir).find(f => new RegExp('^' + base + '(\\.[0-9a-f]{8})?\\.js$').test(f)));
 const Core = require(asset('core'));
 const DECKS = require(asset('decks'));

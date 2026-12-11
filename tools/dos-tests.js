@@ -1,6 +1,6 @@
 // Tests for the pretend Command Prompt: node tools/dos-tests.js
 const path = require('path'), fs = require('fs');
-const dir = path.join(__dirname, '..', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'assets');
 require(path.join(dir, fs.readdirSync(dir).find((f) => /^dos\.([0-9a-f]{8}\.)?js$/.test(f))));
 const { Cmd } = globalThis.OpenVim;
 const files = { 'todo.txt': 'buy milk\ncall mum\n', '!secret.txt': 's\n', Docs: { 'a.txt': 'alpha\n', Sub: { 'b.txt': 'beta\n' } }, Pics: { 'cat.jpg': '', 'cat.png': '', 'dog.jpg': '' } };

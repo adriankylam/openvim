@@ -9,7 +9,7 @@ const fs = require('fs'), path = require('path');
 const VERSION = 'v1';
 const src = process.argv[2];
 if (!src) { console.error('usage: node tools/build-vim-sheet.js <path to a vim-cheat-sheet checkout>'); process.exit(1); }
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '..', 'public');
 const hbs = fs.readFileSync(path.join(src, 'views/partials/sheet.hbs'), 'utf8');
 const RTL = new Set(['ar', 'fa_ir', 'he']);
 

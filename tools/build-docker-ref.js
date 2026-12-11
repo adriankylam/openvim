@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const VERSION = 'v1';
 const src = process.argv[2];
 if (!src) { console.error('usage: node tools/build-docker-ref.js <path to a docker-cheat-sheet checkout>'); process.exit(1); }
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '..', 'public');
 const LANGS = [['en', 'English', 'README.md'], ['es-es', 'Español', 'es-es/README.md'], ['pt-br', 'Português (Brasil)', 'pt-br/README.md'], ['ru', 'Русский', 'ru/README.md'], ['zh-cn', '中文 (简体)', 'zh-cn/README.md']];
 
 function clean(md) {

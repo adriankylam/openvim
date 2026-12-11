@@ -1,6 +1,6 @@
 // Tests for the pretend Docker: node tools/docker-tests.js
 const path = require('path'), fs = require('fs');
-const dir = path.join(__dirname, '..', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'assets');
 const load = (name) => require(path.join(dir, fs.readdirSync(dir).find((f) => new RegExp(`^${name}\\.([0-9a-f]{8}\\.)?js$`).test(f))));
 load('shell'); load('yaml'); load('docker');
 const { Shell, Docker } = globalThis.OpenVim;

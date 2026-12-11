@@ -1,4 +1,6 @@
 *.swp
-.idea
 .DS_Store
+.dev.vars
+.idea
+.wrangler/
 node_modules/

@@ -3,7 +3,7 @@
 // and that a task doesn't complete before its last key.
 //   node tools/check-lessons.js
 const path = require('path'), fs = require('fs');
-const dir = path.join(__dirname, '..', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'assets');
 const find = (p) => fs.readdirSync(dir).find(f => f.startsWith(p) && f.endsWith('.js'));
 require(path.join(dir, find('engine'))); require(path.join(dir, find('data')));
 const { Vim, parseMarked, formatMarked, keysFrom, lessons, challenges } = globalThis.OpenVim;
