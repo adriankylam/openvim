@@ -431,6 +431,8 @@ table.keys td:nth-child(odd) { white-space: nowrap; }
 .page-head { margin-bottom: 18px; }
 .page-head h1 { margin: 0 0 4px; font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
 .page-head p { margin: 0; color: var(--muted); max-width: 70ch; }
+.page-head .sheet-link { margin-top: 12px; }
+.sheet-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; margin-right: 6px; vertical-align: -3px; }
 .toolbar { display: flex; gap: 8px; margin: 12px 0 0; flex-wrap: wrap; align-items: center; }
 .help-panel { position: sticky; top: 82px; padding: 16px; max-height: calc(100vh - 100px); overflow: auto; }
 .help-panel h2 { font-size: 1rem; margin: 0 0 4px; }

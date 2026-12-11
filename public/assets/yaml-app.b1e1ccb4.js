@@ -215,7 +215,7 @@
     }
 
     function renderSheet() {
-      mount(`<div class="page-head"><h1>YAML &amp; JSON cheat sheet</h1><p>Everything from the lessons on one page. The YAML here follows version 1.2, which most current tools use.</p></div>
+      mount(`<div class="page-head"><h1>YAML &amp; JSON cheat sheet</h1><p>Everything from the lessons on one page. The YAML here follows version 1.2, which most current tools use.</p>${kit.printLink('yaml')}</div>
         <div class="card md-sheet-card">${kit.sheetHtml(sheet, null, ['Write', 'Means'])}</div>`);
     }
 
