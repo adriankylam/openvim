@@ -168,6 +168,11 @@
         </table>`).join('');
     }
 
+    /** A link to the course's printable one-page sheet (/sheets/). */
+    function printLink(id) {
+      return `<p class="sheet-link"><a class="btn" href="/sheets/?c=${id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>Print / Save as PDF</a></p>`;
+    }
+
     /**
      * Standard course routes: lesson/N, plus extra pages by name.
      * pages: { name: () => void }. Returns the nav section.
@@ -179,6 +184,6 @@
       return `${id}-tutorial`;
     }
 
-    return { stateFor, lessonPage, runTasks, markDone, finalPage, sheetHtml, routeCourse, esc, $, mount, setCleanup, finePointer, save, store };
+    return { stateFor, lessonPage, runTasks, markDone, finalPage, sheetHtml, printLink, routeCourse, esc, $, mount, setCleanup, finePointer, save, store };
   };
 })();

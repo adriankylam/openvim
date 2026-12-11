@@ -110,4 +110,22 @@ export default async function (page, { name, colorScheme, fail }) {
   await page.waitForSelector('.rx-pat');
   if (await page.locator('.site-header .brand').isVisible()) fail('?solo still shows the header');
   if (await page.locator('.mini-apps').isVisible()) fail('?solo still shows the app switcher');
+  // Printable cheat sheets: the course's sheet page links to /sheets/, which has one
+  // sheet per course (the same list as the course picker) and a print button.
+  await page.goto(page.url().split('#')[0].split('?')[0] + '#/git/cheatsheet');
+  await page.waitForSelector('.md-sheet');
+  if ((await page.getAttribute('.page-head .sheet-link a', 'href')) !== '/sheets/?c=git') fail('the Git cheat sheet does not link to its printable sheet');
+  const origin = new URL(page.url()).origin;
+  await page.goto(origin + '/sheets/');
+  await page.waitForSelector('a.sheet-card');
+  const sheetIds = await page.evaluate(() => window.TricksSheets.courses.map((c) => c.id).join());
+  const courseIds = await page.evaluate(() => window.TricksSections.courses.map((c) => c.id).join());
+  if (sheetIds !== courseIds) fail(`assets/sheets.*.js has sheets for ${sheetIds}, but the courses are ${courseIds}`);
+  for (const id of sheetIds.split(',')) {
+    await page.goto(origin + '/sheets/?c=' + id);
+    await page.waitForSelector('.sheet .sheet-group');
+    if ((await page.locator('.sheet tbody tr').count()) < 10) fail(`the ${id} printable sheet has fewer than 10 rows`);
+    if (!(await page.locator('button.sheet-print').isVisible())) fail(`the ${id} printable sheet has no print button`);
+  }
+  await page.goto(origin + '/');
 }

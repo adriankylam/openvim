@@ -154,7 +154,7 @@
     }
 
     function renderSheet() {
-      mount(`<div class="page-head"><h1>Regex cheat sheet</h1><p>The syntax from the lessons, as JavaScript writes it. Most languages (Python, Java, Go, grep -E) use nearly the same.</p></div>
+      mount(`<div class="page-head"><h1>Regex cheat sheet</h1><p>The syntax from the lessons, as JavaScript writes it. Most languages (Python, Java, Go, grep -E) use nearly the same.</p>${kit.printLink('regex')}</div>
         <div class="card md-sheet-card">${kit.sheetHtml(sheet, null, ['Pattern', 'Means'])}</div>`);
     }
 

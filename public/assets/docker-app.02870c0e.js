@@ -99,7 +99,7 @@
     }
 
     function renderSheet() {
-      mount(`<div class="page-head"><h1>Docker cheat sheet</h1><p>The everyday commands from the lessons. For everything else, see the <a href="${base}/reference">full reference</a>.</p></div>
+      mount(`<div class="page-head"><h1>Docker cheat sheet</h1><p>The everyday commands from the lessons. For everything else, see the <a href="${base}/reference">full reference</a>.</p>${kit.printLink('docker')}</div>
         <div class="card md-sheet-card">${kit.sheetHtml(sheet, null, ['Command', 'Does'])}</div>`);
     }
 

@@ -1,3 +1,6 @@
+# Pages keep Cache-Control no-transform (11 Dec 2026): without it Cloudflare's Bot
+# Fight Mode injects an inline JavaScript-detections script that the CSP blocks
+# (console error). Web Analytics is off, but Bot Fight Mode can't drop that script.
 # Asset file names carry a content hash (see tools/rev.js), so they can be cached forever.
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
@@ -39,13 +42,17 @@
 /typing/*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://adrianlam.com; frame-src https://adrianlam.com; img-src 'self' data: blob:; connect-src 'self' https://adrianlam.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
-# Pages: always revalidated. Cloudflare Web Analytics is off for the account, so pages
-# don't need no-transform and get compressed.
+# Pages: always revalidated, and no-transform so Cloudflare doesn't inject its own Web
+# Analytics script (the CSP would block it).
 /
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-transform
 /index.html
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-transform
 /study/
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-transform
 /typing/
-  Cache-Control: no-cache
+  Cache-Control: no-cache, no-transform
+/sheets/
+  Cache-Control: no-cache, no-transform
+/sheets/index.html
+  Cache-Control: no-cache, no-transform

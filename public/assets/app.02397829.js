@@ -709,7 +709,7 @@
     const sheet = window.OpenVim.vimSheet;
     const langs = sheet.langs;
     mount(`
-      <div class="page-head"><h1>Vim cheat sheet</h1><p>Every common Vim command on one page, in ${langs.length} languages. Type to filter. Try any of them in <a href="#/practice">Practice</a>.</p></div>
+      <div class="page-head"><h1>Vim cheat sheet</h1><p>Every common Vim command on one page, in ${langs.length} languages. Type to filter. Try any of them in <a href="#/practice">Practice</a>.</p><p class="sheet-link"><a class="btn" href="/sheets/?c=vim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>Print / Save as PDF</a></p></div>
       <div class="toolbar vs-bar">
         <input type="search" class="vs-filter" placeholder="Filter, e.g. paste or :w" aria-label="Filter commands" autocomplete="off" spellcheck="false">
         <span class="spacer"></span>

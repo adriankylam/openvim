@@ -125,7 +125,7 @@
 
     function renderSheet() {
       mount(`
-        <div class="page-head"><h1>Markdown cheat sheet</h1><p>Everything from the lessons, with what each one turns into. It follows <a href="https://commonmark.org" target="_blank" rel="noopener">CommonMark</a> plus GitHub's tables, task lists, strikethrough, alerts and footnotes, and the common extended syntax. The extended lessons draw on <a href="https://www.markdownguide.org" target="_blank" rel="noopener">The Markdown Guide</a> by Matt Cone (CC BY-SA 4.0), retold in our own words.</p></div>
+        <div class="page-head"><h1>Markdown cheat sheet</h1><p>Everything from the lessons, with what each one turns into. It follows <a href="https://commonmark.org" target="_blank" rel="noopener">CommonMark</a> plus GitHub's tables, task lists, strikethrough, alerts and footnotes, and the common extended syntax. The extended lessons draw on <a href="https://www.markdownguide.org" target="_blank" rel="noopener">The Markdown Guide</a> by Matt Cone (CC BY-SA 4.0), retold in our own words.</p>${kit.printLink('markdown')}</div>
         <div class="card md-sheet-card">${sheetHtml()}</div>`);
     }
 
