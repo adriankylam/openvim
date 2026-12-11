@@ -817,23 +817,23 @@
     }).join('');
     mount(`
       <div class="page-head home-head"><h1>Learn the plain-text tools</h1><p>Short, hands-on lessons that check your work as you type. Everything runs in your browser and your progress stays here.</p></div>
-      <div class="course-grid">${cards}</div>`);
+      <div class="course-grid">${cards}</div>
+      <h2 class="home-more">More ways to learn</h2>
+      <div class="course-grid">${window.TricksSections.sections.map((x) => `<a class="course-card card section-card" href="${x.href}">
+        <span class="course-name">${esc(x.name)}</span>
+        <span class="course-blurb">${esc(x.blurb)}</span>
+        <span class="course-go">Open ${esc(x.name)} →</span>
+      </a>`).join('')}</div>`);
   }
 
+  // The section menu (assets/sections.*.js) is shared with Study and Typing.
   function buildMenu(course) {
-    const wrap = $('.course-menu-wrap');
-    wrap.innerHTML = `<details class="course-menu">
-        <summary aria-label="Course: ${course ? esc(course.name) : 'all courses'}"><span>${course ? esc(course.name) : 'Courses'}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="course-list" role="list">
-          ${courses.map((c) => { const p = courseProgress(c); return `<a role="listitem" href="#/${c.id}"${course === c ? ' aria-current="true"' : ''}><strong>${esc(c.name)}</strong><small>${p.done ? `${p.done}/${p.total} done` : `${p.total} lessons`}</small></a>`; }).join('')}
-          <a role="listitem" href="#/home" class="all"${!course ? ' aria-current="true"' : ''}><strong>All courses</strong></a>
-        </div>
-      </details>`;
-    const menu = $('.course-menu', wrap);
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+    window.TricksSections.render($('.course-menu-wrap'), {
+      current: course ? course.id : null,
+      base: '',
+      courses: courses.map((c) => { const p = courseProgress(c); return { id: c.id, name: c.name, note: p.done ? `${p.done}/${p.total} done` : `${p.total} lessons` }; })
+    });
   }
-  document.addEventListener('click', (e) => { const m = $('.course-menu[open]'); if (m && !m.contains(e.target)) m.open = false; });
-  document.addEventListener('keydown', (e) => { const m = $('.course-menu[open]'); if (m && e.key === 'Escape') { m.open = false; $('summary', m).focus(); } });
 
   function route() {
     const hash = location.hash.replace(/^#\/?/, '');

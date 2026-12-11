@@ -3,7 +3,9 @@
 export default async function (page, { name, colorScheme, fail }) {
   // The app switcher sits in the top-right corner at every size.
   const apps = await page.locator('.mini-apps > summary').boundingBox();
-  if (!apps || Math.round(apps.y) !== 4 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
+  // Its centre lines up with the Tricks icon (--app-icon-mid), 8px from the right edge.
+  const mark = await page.locator('.site-header .brand img.mini-brand-icon').boundingBox();
+  if (!apps || !mark || Math.abs((apps.y + apps.height / 2) - (mark.y + mark.height / 2)) > 2 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner in line with the icon (${JSON.stringify(apps)}, icon ${JSON.stringify(mark)})`);
   // The Tricks icon sits beside the name and both link to all courses.
   const icon = page.locator('.site-header .brand img.mini-brand-icon');
   if (!(await icon.isVisible())) fail('the Tricks icon is not shown beside the name');
@@ -36,6 +38,12 @@ export default async function (page, { name, colorScheme, fail }) {
   await page.waitForSelector('.rx-groups li');
   await page.goto(page.url().split('#')[0] + '#/home');
   if ((await page.locator('.course-card').count()) < 3) fail('Home page does not list the courses');
+  // Study and Typing have cards too, and the section menu Study and Typing build
+  // from TricksSections.courses lists the same courses as this page.
+  if ((await page.locator('a.section-card[href="/study/"]').count()) !== 1 || (await page.locator('a.section-card[href="/typing/"]').count()) !== 1) fail('Home page does not link to Study and Typing');
+  const listed = await page.evaluate(() => [...document.querySelectorAll('a.course-card:not(.section-card)')].map((a) => a.getAttribute('href').slice(2)).join());
+  const shared = await page.evaluate(() => window.TricksSections.courses.map((c) => c.id).join());
+  if (listed !== shared) fail(`assets/sections.*.js lists courses ${shared}, but the page has ${listed}`);
   await page.goto(page.url().split('#')[0] + '#/shell/lesson/3');
   await page.waitForSelector('.term-input');
   await page.fill('.term-input', 'cd projects');

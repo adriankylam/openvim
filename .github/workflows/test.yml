@@ -34,7 +34,10 @@ jobs:
           node tools/yaml-tests.js
           node tools/dos-tests.js
           node tools/docker-tests.js
+          node --test tools/study-tests.js
       - name: Smoke test in Chrome
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.65
           node .github/smoke.mjs . .github/smoke-extra.mjs
+          CHROME=$(which google-chrome) node .github/smoke-study.mjs
+          CHROME=$(which google-chrome) node .github/smoke-typing.mjs
