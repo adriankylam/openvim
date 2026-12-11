@@ -1016,16 +1016,17 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
   .nav a { padding: 5px 10px; font-size: 13px; }
 }
 
-/* The app switcher (shared stylesheet) sits on the same centre line as the
-   Tricks icon: the middle of the 58px header row; on phones, 6px padding +
-   half of the 36px first row. */
-:root { --app-icon-mid: 29px; }
+/* The header follows the standard every app shares (.mini-head in the shared
+   stylesheet): a 56px first row with the icon centred (so the app switcher
+   lines up with it without setting --app-icon-mid), the icon alone on
+   phones, and a course nav that doesn't fit wrapping to a second row with
+   8px under it. The theme button lives in the app switcher's menu, so the
+   header doesn't repeat it. */
+.header-inner { height: auto; }
+.brand { gap: 8px; }
+#theme-toggle { display: none; }
 @media (max-width: 640px) {
-  :root { --app-icon-mid: 24px; }
-  /* A short course nav fits on the first row; its bottom margin made that
-     row taller and pushed the icon 4px lower than on other courses. The
-     space now sits under the header instead, so the first row is always
-     36px. */
+  .header-inner { padding-top: 0; padding-left: calc(12px + env(safe-area-inset-left, 0px)); }
   .site-header .nav { margin-bottom: 0; }
   .site-header .header-inner:has(> .nav:not(:empty)) { padding-bottom: 8px; }
 }
