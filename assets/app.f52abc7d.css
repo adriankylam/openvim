@@ -1015,3 +1015,17 @@ code.rx-chip { background: var(--surface); border: 1px solid var(--line); paddin
   .nav { width: auto; padding: 3px; margin-bottom: 8px; overflow-x: auto; }
   .nav a { padding: 5px 10px; font-size: 13px; }
 }
+
+/* The app switcher (shared stylesheet) sits on the same centre line as the
+   Tricks icon: the middle of the 58px header row; on phones, 6px padding +
+   half of the 36px first row. */
+:root { --app-icon-mid: 29px; }
+@media (max-width: 640px) {
+  :root { --app-icon-mid: 24px; }
+  /* A short course nav fits on the first row; its bottom margin made that
+     row taller and pushed the icon 4px lower than on other courses. The
+     space now sits under the header instead, so the first row is always
+     36px. */
+  .site-header .nav { margin-bottom: 0; }
+  .site-header .header-inner:has(> .nav:not(:empty)) { padding-bottom: 8px; }
+}
