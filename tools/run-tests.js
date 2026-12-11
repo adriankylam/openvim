@@ -1,6 +1,6 @@
 // Run the engine tests in Node: node tools/run-tests.js
 const path = require('path');
-const dir = path.join(__dirname, '..', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'assets');
 const fs = require('fs');
 const find = (prefix) => fs.readdirSync(dir).find(f => f.startsWith(prefix) && f.endsWith('.js'));
 require(path.join(dir, find('engine')));

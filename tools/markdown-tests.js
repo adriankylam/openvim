@@ -3,7 +3,7 @@
 // CommonMark / GitHub produce, except that links open in a new tab (links
 // to "#name" on the same page don't) and raw HTML goes through a safe list.
 const path = require('path'), fs = require('fs');
-const dir = path.join(__dirname, '..', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'assets');
 require(path.join(dir, fs.readdirSync(dir).find((f) => /^markdown\.([0-9a-f]{8}\.)?js$/.test(f))));
 const { Markdown } = globalThis.OpenVim;
 

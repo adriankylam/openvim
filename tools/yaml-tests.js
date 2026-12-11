@@ -1,6 +1,6 @@
 // Tests for the YAML reader and writer: node tools/yaml-tests.js
 const path = require('path'), fs = require('fs');
-const dir = path.join(__dirname, '..', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'assets');
 require(path.join(dir, fs.readdirSync(dir).find((f) => /^yaml\.([0-9a-f]{8}\.)?js$/.test(f))));
 const Y = globalThis.OpenVim.Yaml;
 let pass = 0, fail = 0;

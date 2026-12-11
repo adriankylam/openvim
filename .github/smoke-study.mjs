@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 let chromium;
 try { ({ chromium } = require('playwright-core')); } catch { ({ chromium } = require('playwright')); }
 
-const root = join(import.meta.dirname, '..');
+const root = join(import.meta.dirname, '..', 'public');
 const csp = cspFor(await readFile(join(root, '_headers'), 'utf8'));
 const types = { '.json': 'application/json', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.webmanifest': 'application/manifest+json' };
 const server = createServer(async (req, res) => {

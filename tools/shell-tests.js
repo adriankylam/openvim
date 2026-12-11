@@ -1,6 +1,6 @@
 // Tests for the pretend shell: node tools/shell-tests.js
 const path = require('path'), fs = require('fs');
-const dir = path.join(__dirname, '..', 'assets');
+const dir = path.join(__dirname, '..', 'public', 'assets');
 require(path.join(dir, fs.readdirSync(dir).find((f) => /^shell\.([0-9a-f]{8}\.)?js$/.test(f))));
 const { Shell } = globalThis.OpenVim;
 const files = { 'notes.txt': 'apple\nbanana\napple\ncherry\n', '.secret': 'x', docs: { 'a.md': '# A\nTODO fix\n', 'b.md': 'done\n' }, src: { 'app.js': 'let x;\n// TODO\n' } };
