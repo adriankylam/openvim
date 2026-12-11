@@ -84,7 +84,7 @@
       if (lesson.final) {
         kit.markDone(page);
         kit.finalPage({ work, state: md, base, name: 'Markdown', html: sheetHtml(),
-          links: `<a class="btn primary" href="${base}/playground">Open the playground</a><a class="btn" href="#/home">Pick another course</a>` });
+          links: `<a class="btn primary" href="${base}/playground">Open the playground</a><a class="btn" href="#/courses">Pick another course</a>` });
         return;
       }
       let editor = null;

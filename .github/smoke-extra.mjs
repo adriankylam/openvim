@@ -3,12 +3,14 @@
 export default async function (page, { name, colorScheme, fail }) {
   // The app switcher sits in the top-right corner at every size.
   const apps = await page.locator('.mini-apps > summary').boundingBox();
-  if (!apps || Math.round(apps.y) !== 14 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner (${JSON.stringify(apps)})`);
-  // The Tricks icon sits beside the name and both link to all courses.
+  // Its centre lines up with the Tricks icon (--app-icon-mid), 8px from the right edge.
+  const mark = await page.locator('.site-header .brand img.mini-brand-icon').boundingBox();
+  if (!apps || !mark || Math.abs((apps.y + apps.height / 2) - (mark.y + mark.height / 2)) > 2 || Math.round(page.viewportSize().width - apps.x - apps.width) !== 8) fail(`app switcher is not in the top-right corner in line with the icon (${JSON.stringify(apps)}, icon ${JSON.stringify(mark)})`);
+  // The Tricks icon sits beside the name and both link to Tricks home.
   const icon = page.locator('.site-header .brand img.mini-brand-icon');
   if (!(await icon.isVisible())) fail('the Tricks icon is not shown beside the name');
   else if (!(await icon.evaluate((img) => img.complete && img.naturalWidth > 0))) fail('the Tricks icon did not load');
-  if ((await page.locator('.site-header .brand').getAttribute('href')) !== '#/home') fail('the Tricks icon + name should link to all courses');
+  if ((await page.locator('.site-header .brand').getAttribute('href')) !== '#/home') fail('the Tricks icon + name should link to Tricks home');
   if (name !== 'desktop' || colorScheme !== 'light') return;
   await page.goto(page.url().split('#')[0] + '#/practice');
   await page.waitForSelector('.editor');
@@ -34,8 +36,20 @@ export default async function (page, { name, colorScheme, fail }) {
   if (!(await page.locator('.task.solved').count())) fail('Regex lesson 4 task 1 did not complete');
   await page.goto(page.url().split('#')[0] + '#/regex/playground');
   await page.waitForSelector('.rx-groups li');
+  // Home shows the three sections; Courses lists every course.
   await page.goto(page.url().split('#')[0] + '#/home');
-  if ((await page.locator('.course-card').count()) < 3) fail('Home page does not list the courses');
+  await page.waitForSelector('a.section-card');
+  for (const href of ['#/courses', '/study/', '/typing/']) if ((await page.locator(`a.section-card[href="${href}"]`).count()) !== 1) fail(`Home page does not link to ${href}`);
+  if (await page.locator('.course-menu-wrap .course-menu').count()) fail('the course picker shows outside Courses');
+  if ((await page.textContent('.section-menu-wrap summary')).trim() !== 'Sections') fail('the section picker on Home should say Sections');
+  await page.goto(page.url().split('#')[0] + '#/courses');
+  await page.waitForSelector('a.course-card');
+  if ((await page.locator('.course-card').count()) < 3) fail('Courses does not list the courses');
+  if ((await page.textContent('.section-menu-wrap summary')).trim() !== 'Courses') fail('the section picker in Courses should say Courses');
+  // The fallback course list in assets/sections.*.js matches the real courses.
+  const listed = await page.evaluate(() => [...document.querySelectorAll('a.course-card')].map((a) => a.getAttribute('href').slice(2)).join());
+  const shared = await page.evaluate(() => window.TricksSections.courses.map((c) => c.id).join());
+  if (listed !== shared) fail(`assets/sections.*.js lists courses ${shared}, but the page has ${listed}`);
   await page.goto(page.url().split('#')[0] + '#/shell/lesson/3');
   await page.waitForSelector('.term-input');
   await page.fill('.term-input', 'cd projects');

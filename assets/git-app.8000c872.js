@@ -70,7 +70,7 @@
       if (lesson.final) {
         kit.markDone(page);
         kit.finalPage({ work, state, base, name: 'Git', html: kit.sheetHtml(sheet, null, ['Command', 'Does']),
-          links: `<a class="btn primary" href="${base}/playground">Open the sandbox</a><a class="btn" href="#/home">Pick another course</a>` });
+          links: `<a class="btn primary" href="${base}/playground">Open the sandbox</a><a class="btn" href="#/courses">Pick another course</a>` });
         return;
       }
       let term = null; let first = true;

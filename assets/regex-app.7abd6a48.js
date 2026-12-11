@@ -96,7 +96,7 @@
       if (lesson.final) {
         kit.markDone(page);
         kit.finalPage({ work, state, base, name: 'Regex', html: kit.sheetHtml(sheet, null, ['Pattern', 'Means']),
-          links: `<a class="btn primary" href="${base}/playground">Open the tester</a><a class="btn" href="#/home">Pick another course</a>` });
+          links: `<a class="btn primary" href="${base}/playground">Open the tester</a><a class="btn" href="#/courses">Pick another course</a>` });
         return;
       }
       let current = null;

@@ -122,7 +122,7 @@
       if (lesson.final) {
         kit.markDone(page);
         kit.finalPage({ work, state, base, name: 'YAML & JSON', html: kit.sheetHtml(sheet, null, ['Write', 'Means']),
-          links: `<a class="btn primary" href="${base}/playground">Open the converter</a><a class="btn" href="#/home">Pick another course</a>` });
+          links: `<a class="btn primary" href="${base}/playground">Open the converter</a><a class="btn" href="#/courses">Pick another course</a>` });
         return;
       }
       let editor = null;

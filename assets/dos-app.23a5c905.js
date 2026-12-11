@@ -23,7 +23,7 @@
       if (lesson.final) {
         kit.markDone(page);
         kit.finalPage({ work, state, base, name: TITLE, html: kit.sheetHtml(sheet, null, ['Command', 'Does']),
-          links: `<a class="btn primary" href="${base}/playground">Open the free prompt</a><a class="btn" href="#/home">Pick another course</a>` });
+          links: `<a class="btn primary" href="${base}/playground">Open the free prompt</a><a class="btn" href="#/courses">Pick another course</a>` });
         return;
       }
       let t = null; let first = true;
