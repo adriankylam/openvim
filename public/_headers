@@ -39,13 +39,13 @@
 /typing/*
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://adrianlam.com; frame-src https://adrianlam.com; img-src 'self' data: blob:; connect-src 'self' https://adrianlam.com; font-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
-# Pages: always revalidated, and no-transform so Cloudflare doesn't inject its own Web
-# Analytics script (the CSP would block it).
+# Pages: always revalidated. Cloudflare Web Analytics is off for the account, so pages
+# don't need no-transform and get compressed.
 /
-  Cache-Control: no-cache, no-transform
+  Cache-Control: no-cache
 /index.html
-  Cache-Control: no-cache, no-transform
+  Cache-Control: no-cache
 /study/
-  Cache-Control: no-cache, no-transform
+  Cache-Control: no-cache
 /typing/
-  Cache-Control: no-cache, no-transform
+  Cache-Control: no-cache
