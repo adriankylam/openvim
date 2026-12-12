@@ -2,6 +2,7 @@
 // public/ is the site; tools, tests and the README stay out of it.
 {
   "name": "tricks",
+  "observability": { "enabled": true }, // Workers Logs (free tier): lets you investigate misuse
   "compatibility_date": "2026-12-09",
   // Serve only on the custom domain: no *.workers.dev address or preview URLs.
   "workers_dev": false,
